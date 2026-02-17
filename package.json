@@ -1,0 +1,24 @@
+{
+  "name": "wowrace",
+  "version": "0.1.0",
+  "description": "Blockchain-hash snail racing over Tor",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "NODE_ENV=development node src/index.js",
+    "test": "node --test src/**/*.test.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.9.0",
+    "connect-pg-simple": "^9.0.0",
+    "dotenv": "^16.3.0",
+    "ejs": "^3.1.9",
+    "express": "^4.21.3",
+    "express-session": "^1.17.3",
+    "pg": "^8.15.5",
+    "qrcode": "^1.5.3",
+    "uuid": "^9.0.0"
+  }
+}

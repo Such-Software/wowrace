@@ -1,0 +1,85 @@
+<% if (phase === 'betting') { %>
+<div class="betting-section">
+    <h3>Pick Your Snails</h3>
+    <p class="bet-info">
+        Cost: <strong><%= betAmountDisplay %> <%= crypto.type %></strong> per snail
+        &bull; Payout: <strong><%= config.payoutMultiplier %>x</strong> if your snail wins
+    </p>
+
+    <form method="POST" action="/play/bet" class="betting-form">
+        <div class="snail-grid">
+            <% for (let i = 0; i < 16; i++) { %>
+            <%
+                const s = hexChars[i];
+                const taken = bets.some(b => b.snail === s);
+                const isMine = userBets.some(b => b.snail === s);
+                const color = snailColors[i];
+            %>
+            <label class="snail-option<%= taken ? ' taken' : '' %><%= isMine ? ' mine' : '' %>">
+                <input type="checkbox" name="snails" value="<%= s %>"
+                       <%= taken || isMine ? 'disabled' : '' %>>
+                <span class="snail-chip" style="border-color: <%= color %>; color: <%= color %>">
+                    <%= s.toUpperCase() %>
+                    <% if (isMine) { %><small>(yours)</small><% } %>
+                    <% if (taken && !isMine) { %><small>(taken)</small><% } %>
+                </span>
+            </label>
+            <% } %>
+        </div>
+
+        <button type="submit" class="btn-bet">Place Bet</button>
+    </form>
+
+    <% if (!user || !user.payout_address) { %>
+    <div class="address-notice">
+        <p><strong>Set your payout address</strong> to place bets and receive winnings:</p>
+        <form method="POST" action="/play/address" class="address-form">
+            <input type="text" name="address" placeholder="Your Wownero address" class="address-input" required>
+            <button type="submit" class="btn-address">Set Address</button>
+        </form>
+        <p class="session-hint">Lost your session? Enter your previous payout address to recover your bets.</p>
+    </div>
+    <% } else { %>
+    <div class="address-set">
+        Payout address: <code><%= user.payout_address.substring(0, 12) %>...<%=
+            user.payout_address.substring(user.payout_address.length - 6) %></code>
+        <form method="POST" action="/play/address" class="address-form inline">
+            <input type="text" name="address" placeholder="Change address" class="address-input small">
+            <button type="submit" class="btn-address">Update</button>
+        </form>
+    </div>
+    <% } %>
+</div>
+<% } else { %>
+<div class="betting-closed">
+    <p>Betting is closed &mdash; race in progress!</p>
+    <p><strong><%= blocksRemaining %></strong> blocks remaining in race</p>
+    <%
+        let leaderRing = 0;
+        let leaders = [];
+        for (let i = 0; i < 16; i++) {
+            const s = hexChars[i];
+            const ring = positions[s] || 0;
+            if (ring > leaderRing) { leaderRing = ring; leaders = [{ char: s, index: i }]; }
+            else if (ring === leaderRing && ring > 0) { leaders.push({ char: s, index: i }); }
+        }
+    %>
+    <% if (leaders.length > 0) { %>
+    <div class="race-leader">
+        <% if (leaders.length === 1) { %>
+        <span class="leader-chip" style="border-color: <%= snailColors[leaders[0].index] %>; color: <%= snailColors[leaders[0].index] %>">
+            <%= leaders[0].char.toUpperCase() %>
+        </span>
+        <span class="leader-text">leading &mdash; ring <strong><%= leaderRing %></strong> / <%= config.maxRing || 16 %></span>
+        <% } else { %>
+        <span class="leader-text">Tied at ring <strong><%= leaderRing %></strong>:</span>
+        <% leaders.forEach(function(l) { %>
+        <span class="leader-chip" style="border-color: <%= snailColors[l.index] %>; color: <%= snailColors[l.index] %>">
+            <%= l.char.toUpperCase() %>
+        </span>
+        <% }); %>
+        <% } %>
+    </div>
+    <% } %>
+</div>
+<% } %>

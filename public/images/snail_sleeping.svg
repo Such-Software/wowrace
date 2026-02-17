@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="500" height="400">
+  <defs>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE500" stop-opacity="0.4"/>
+      <stop offset="60%" stop-color="#FF69B4" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+    <radialGradient id="shellS" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFF700"/>
+      <stop offset="20%" stop-color="#FFB6C1"/>
+      <stop offset="40%" stop-color="#FFD700"/>
+      <stop offset="60%" stop-color="#FF69B4"/>
+      <stop offset="80%" stop-color="#FFE500"/>
+      <stop offset="100%" stop-color="#FF1493"/>
+    </radialGradient>
+    <filter id="g3">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="dreamBlur">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  
+  <!-- Night sky background -->
+  <rect width="500" height="400" fill="#120025"/>
+  
+  <!-- Moon -->
+  <circle cx="420" cy="70" r="40" fill="url(#moonGlow)"/>
+  <circle cx="420" cy="70" r="22" fill="#FFE500" opacity="0.6" filter="url(#g3)"/>
+  <circle cx="420" cy="70" r="14" fill="#FFFF99" opacity="0.8"/>
+  
+  <!-- Stars -->
+  <g fill="#FFE500" opacity="0.6">
+    <circle cx="50" cy="30" r="1.5"/><circle cx="120" cy="55" r="1"/>
+    <circle cx="200" cy="20" r="1.5"/><circle cx="300" cy="45" r="1"/>
+    <circle cx="350" cy="25" r="2"/><circle cx="80" cy="90" r="1"/>
+    <circle cx="170" cy="80" r="1.5"/><circle cx="470" cy="40" r="1"/>
+    <circle cx="30" cy="130" r="1"/><circle cx="460" cy="120" r="1.5"/>
+  </g>
+  <g fill="#FF69B4" opacity="0.4">
+    <circle cx="90" cy="50" r="1"/><circle cx="250" cy="35" r="1"/>
+    <circle cx="380" cy="55" r="1.5"/><circle cx="440" cy="100" r="1"/>
+    <circle cx="150" cy="100" r="1"/><circle cx="320" cy="80" r="1"/>
+  </g>
+  
+  <!-- Ground -->
+  <ellipse cx="250" cy="380" rx="300" ry="50" fill="#1F003A"/>
+  <path d="M0 360 Q60 350 120 355 Q180 360 250 352 Q320 345 380 355 Q440 362 500 355 L500 400 L0 400Z" fill="#1A0030"/>
+  
+  <!-- Little mushrooms on ground -->
+  <g opacity="0.5">
+    <rect x="60" y="348" width="4" height="12" fill="#FFB6C1" rx="2"/>
+    <ellipse cx="62" cy="348" rx="8" ry="5" fill="#FF69B4"/>
+    <circle cx="58" cy="346" r="1.5" fill="#FFE500"/>
+    <circle cx="66" cy="347" r="1" fill="#FFFF00"/>
+    
+    <rect x="420" y="345" width="3" height="10" fill="#FFB6C1" rx="1.5"/>
+    <ellipse cx="421.5" cy="345" rx="7" ry="4" fill="#FF1493"/>
+    <circle cx="418" cy="343" r="1" fill="#FFD700"/>
+    <circle cx="425" cy="344" r="1.5" fill="#FFE500"/>
+  </g>
+  
+  <!-- THE SNAIL - curled up, head tucked, sleeping -->
+  <!-- Shell is the dominant element, very large -->
+  <circle cx="250" cy="260" r="120" fill="url(#shellS)" stroke="#FF1493" stroke-width="3"/>
+  
+  <!-- Shell spiral -->
+  <path d="M250 260 
+           C250 210 305 175 345 210 
+           C385 245 365 315 325 330 
+           C285 345 240 320 235 280 
+           C230 240 260 205 295 200 
+           C330 195 355 225 348 258 
+           C341 291 312 310 290 302 
+           C268 294 260 270 268 255 
+           C276 240 295 237 303 248 
+           C311 259 305 275 295 278"
+        fill="none" stroke="#FFFF00" stroke-width="4" stroke-linecap="round" opacity="0.7" filter="url(#g3)"/>
+  
+  <!-- Shell decorative bands -->
+  <circle cx="250" cy="260" r="100" fill="none" stroke="#FF69B4" stroke-width="1.5" opacity="0.4" stroke-dasharray="15 10"/>
+  <circle cx="250" cy="260" r="75" fill="none" stroke="#FFD700" stroke-width="1.5" opacity="0.4" stroke-dasharray="10 12"/>
+  <circle cx="250" cy="260" r="50" fill="none" stroke="#FF1493" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="250" cy="260" r="25" fill="#FFE500" opacity="0.3" filter="url(#g3)"/>
+  
+  <!-- Body - just barely visible, tucked under shell -->
+  <path d="M135 310 Q120 330 130 348 Q160 365 200 360 Q230 355 250 345"
+        fill="#FF69B4" stroke="#FF1493" stroke-width="2"/>
+  
+  <!-- Head - small, tucked down, sleeping -->
+  <ellipse cx="128" cy="330" rx="30" ry="22" fill="#FFB6C1" stroke="#FF1493" stroke-width="1.5"/>
+  
+  <!-- Eye stalks - droopy, relaxed -->
+  <path d="M115 320 Q100 308 90 305" fill="none" stroke="#FFB6C1" stroke-width="4" stroke-linecap="round"/>
+  <path d="M130 315 Q125 300 122 295" fill="none" stroke="#FFB6C1" stroke-width="4" stroke-linecap="round"/>
+  
+  <!-- Closed eyes (sleeping) -->
+  <path d="M85 303 Q90 308 95 303" fill="none" stroke="#FF1493" stroke-width="2" stroke-linecap="round"/>
+  <path d="M117 293 Q122 298 127 293" fill="none" stroke="#FF1493" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Little smile -->
+  <path d="M112 338 Q120 344 128 338" fill="none" stroke="#FF1493" stroke-width="1.5" stroke-linecap="round"/>
+  
+  <!-- Dream bubbles -->
+  <circle cx="85" cy="275" r="4" fill="none" stroke="#FFE500" stroke-width="1" opacity="0.5"/>
+  <circle cx="70" cy="250" r="6" fill="none" stroke="#FF69B4" stroke-width="1" opacity="0.5"/>
+  <circle cx="55" cy="218" r="10" fill="none" stroke="#FFD700" stroke-width="1.5" opacity="0.5"/>
+  
+  <!-- Dream cloud -->
+  <g transform="translate(40,170)" opacity="0.4" filter="url(#g3)">
+    <circle cx="0" cy="0" r="15" fill="#FF69B4"/>
+    <circle cx="15" cy="-8" r="12" fill="#FFD700"/>
+    <circle cx="28" cy="0" r="14" fill="#FF69B4"/>
+    <circle cx="14" cy="5" r="11" fill="#FFE500"/>
+    <!-- Little star inside dream -->
+    <polygon points="14,-3 16,1 20,1 17,4 18,8 14,5 10,8 11,4 8,1 12,1" fill="#FFFF00"/>
+  </g>
+  
+  <!-- Zzz -->
+  <text x="75" y="200" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFE500" opacity="0.5" transform="rotate(-10 75 200)">z</text>
+  <text x="62" y="180" font-family="sans-serif" font-size="18" font-weight="bold" fill="#FF69B4" opacity="0.4" transform="rotate(-15 62 180)">z</text>
+  <text x="48" y="155" font-family="sans-serif" font-size="22" font-weight="bold" fill="#FFD700" opacity="0.3" transform="rotate(-20 48 155)">z</text>
+</svg>

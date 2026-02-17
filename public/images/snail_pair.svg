@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 600 400"
+   width="600"
+   height="400"
+   version="1.1"
+   id="svg1023"
+   sodipodi:docname="snail_pair.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1025"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="2.1883333"
+     inkscape:cx="232.36862"
+     inkscape:cy="200.38081"
+     inkscape:window-width="3840"
+     inkscape:window-height="2091"
+     inkscape:window-x="3840"
+     inkscape:window-y="32"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1023" />
+  <defs
+     id="defs927">
+    <radialGradient
+       id="sh4a"
+       cx="45%"
+       cy="45%"
+       r="55%">
+      <stop
+         offset="0%"
+         stop-color="#FFF700"
+         id="stop895" />
+      <stop
+         offset="30%"
+         stop-color="#FF1493"
+         id="stop897" />
+      <stop
+         offset="60%"
+         stop-color="#FFD700"
+         id="stop899" />
+      <stop
+         offset="100%"
+         stop-color="#FF69B4"
+         id="stop901" />
+    </radialGradient>
+    <radialGradient
+       id="sh4b"
+       cx="55%"
+       cy="45%"
+       r="55%">
+      <stop
+         offset="0%"
+         stop-color="#FFE500"
+         id="stop904" />
+      <stop
+         offset="30%"
+         stop-color="#FF69B4"
+         id="stop906" />
+      <stop
+         offset="60%"
+         stop-color="#FF1493"
+         id="stop908" />
+      <stop
+         offset="100%"
+         stop-color="#FFD700"
+         id="stop910" />
+    </radialGradient>
+    <filter
+       id="g4"
+       x="-0.24"
+       y="-0.27692308"
+       width="1.48"
+       height="1.5538462">
+      <feGaussianBlur
+         stdDeviation="3"
+         result="b"
+         id="feGaussianBlur913" />
+      <feMerge
+         id="feMerge919">
+        <feMergeNode
+           in="b"
+           id="feMergeNode915" />
+        <feMergeNode
+           in="SourceGraphic"
+           id="feMergeNode917" />
+      </feMerge>
+    </filter>
+    <linearGradient
+       id="ground4"
+       x1="0%"
+       y1="0%"
+       x2="0%"
+       y2="100%">
+      <stop
+         offset="0%"
+         stop-color="#2D0045"
+         id="stop922" />
+      <stop
+         offset="100%"
+         stop-color="#1A002A"
+         id="stop924" />
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <!-- Soft ambient glow in center -->
+  <circle
+     cx="300"
+     cy="270"
+     r="180"
+     fill="#FF69B4"
+     opacity="0.04"
+     id="circle931" />
+  <circle
+     cx="300"
+     cy="270"
+     r="100"
+     fill="#FFE500"
+     opacity="0.04"
+     id="circle933" />
+  <!-- Ground -->
+  <!-- Slime trails converging -->
+  <path
+     d="M0 345 Q50 340 100 343 Q150 348 200 345 Q240 340 275 335"
+     fill="none"
+     stroke="#FFD700"
+     stroke-width="8"
+     opacity="0.15"
+     stroke-linecap="round"
+     id="path937" />
+  <path
+     d="M600 340 Q550 338 500 342 Q450 348 400 343 Q360 338 325 335"
+     fill="none"
+     stroke="#FFD700"
+     stroke-width="8"
+     opacity="0.15"
+     stroke-linecap="round"
+     id="path939" />
+  <!-- === LEFT SNAIL (facing right) === -->
+  <!-- Body -->
+  <ellipse
+     cx="180"
+     cy="310"
+     rx="100"
+     ry="28"
+     fill="#FF69B4"
+     stroke="#FF1493"
+     stroke-width="2"
+     id="ellipse941" />
+  <path
+     d="M85 300 Q120 290 155 300 Q190 310 225 300"
+     fill="none"
+     stroke="#FFFF00"
+     stroke-width="1.5"
+     opacity="0.4"
+     id="path943" />
+  <!-- Shell -->
+  <circle
+     cx="135"
+     cy="240"
+     r="75"
+     fill="url(#sh4a)"
+     stroke="#FF1493"
+     stroke-width="2.5"
+     id="circle945" />
+  <path
+     d="M135 240 C135 210 165 190 180 208 C195 226 185 260 168 268 C151 276 130 265 128 248 C126 231 142 218 155 222 C168 226 168 245 158 250 C148 255 140 248 142 240"
+     fill="none"
+     stroke="#FFFF00"
+     stroke-width="3"
+     opacity="0.6"
+     stroke-linecap="round"
+     id="path947" />
+  <circle
+     cx="135"
+     cy="240"
+     r="55"
+     fill="none"
+     stroke="#FF69B4"
+     stroke-width="1.5"
+     opacity="0.3"
+     stroke-dasharray="8 6"
+     id="circle949" />
+  <circle
+     cx="135"
+     cy="240"
+     r="35"
+     fill="none"
+     stroke="#FFD700"
+     stroke-width="1.5"
+     opacity="0.4"
+     id="circle951" />
+  <circle
+     cx="135"
+     cy="240"
+     r="15"
+     fill="#FF1493"
+     opacity="0.4"
+     id="circle953" />
+  <!-- Head -->
+  <ellipse
+     cx="260"
+     cy="295"
+     rx="35"
+     ry="25"
+     fill="#FFB6C1"
+     stroke="#FF1493"
+     stroke-width="1.5"
+     id="ellipse955" />
+  <!-- Eye stalks -->
+  <path
+     d="M255 280 Q245 250 240 230"
+     fill="none"
+     stroke="#FFB6C1"
+     stroke-width="5"
+     stroke-linecap="round"
+     id="path957" />
+  <path
+     d="M272 278 Q275 248 278 228"
+     fill="none"
+     stroke="#FFB6C1"
+     stroke-width="5"
+     stroke-linecap="round"
+     id="path959" />
+  <!-- Eyes - looking at other snail with love -->
+  <circle
+     cx="240"
+     cy="225"
+     r="12"
+     fill="#FFFF00"
+     stroke="#FF1493"
+     stroke-width="2"
+     id="circle961" />
+  <circle
+     cx="278"
+     cy="223"
+     r="12"
+     fill="#FFFF00"
+     stroke="#FF1493"
+     stroke-width="2"
+     id="circle963" />
+  <!-- Heart eyes! -->
+  <path
+     d="M236 222 Q238 218 240 222 Q242 218 244 222 Q244 226 240 229 Q236 226 236 222Z"
+     fill="#FF1493"
+     id="path965" />
+  <path
+     d="M274 220 Q276 216 278 220 Q280 216 282 220 Q282 224 278 227 Q274 224 274 220Z"
+     fill="#FF1493"
+     id="path967" />
+  <!-- Smile -->
+  <path
+     d="M253 303 Q262 312 271 303"
+     fill="none"
+     stroke="#FF1493"
+     stroke-width="2"
+     stroke-linecap="round"
+     id="path969" />
+  <!-- Blush -->
+  <circle
+     cx="275"
+     cy="298"
+     r="5"
+     fill="#FF1493"
+     opacity="0.3"
+     id="circle971" />
+  <!-- === RIGHT SNAIL (facing left, mirrored) === -->
+  <!-- Body -->
+  <ellipse
+     cx="420"
+     cy="310"
+     rx="100"
+     ry="28"
+     fill="#FFD700"
+     stroke="#FF1493"
+     stroke-width="2"
+     id="ellipse973" />
+  <path
+     d="M375 300 Q408 290 440 300 Q472 310 505 300"
+     fill="none"
+     stroke="#FF69B4"
+     stroke-width="1.5"
+     opacity="0.4"
+     id="path975" />
+  <!-- Shell -->
+  <circle
+     cx="465"
+     cy="240"
+     r="75"
+     fill="url(#sh4b)"
+     stroke="#FF1493"
+     stroke-width="2.5"
+     id="circle977" />
+  <path
+     d="M465 240 C465 210 435 190 420 208 C405 226 415 260 432 268 C449 276 470 265 472 248 C474 231 458 218 445 222 C432 226 432 245 442 250 C452 255 460 248 458 240"
+     fill="none"
+     stroke="#FFFF00"
+     stroke-width="3"
+     opacity="0.6"
+     stroke-linecap="round"
+     id="path979" />
+  <circle
+     cx="465"
+     cy="240"
+     r="55"
+     fill="none"
+     stroke="#FF69B4"
+     stroke-width="1.5"
+     opacity="0.3"
+     stroke-dasharray="8 6"
+     id="circle981" />
+  <circle
+     cx="465"
+     cy="240"
+     r="35"
+     fill="none"
+     stroke="#FFD700"
+     stroke-width="1.5"
+     opacity="0.4"
+     id="circle983" />
+  <circle
+     cx="465"
+     cy="240"
+     r="15"
+     fill="#FF1493"
+     opacity="0.4"
+     id="circle985" />
+  <!-- Head -->
+  <ellipse
+     cx="340"
+     cy="295"
+     rx="35"
+     ry="25"
+     fill="#FFE0A0"
+     stroke="#FF1493"
+     stroke-width="1.5"
+     id="ellipse987" />
+  <!-- Eye stalks -->
+  <path
+     d="M345 280 Q355 250 360 230"
+     fill="none"
+     stroke="#FFE0A0"
+     stroke-width="5"
+     stroke-linecap="round"
+     id="path989" />
+  <path
+     d="M328 278 Q325 248 322 228"
+     fill="none"
+     stroke="#FFE0A0"
+     stroke-width="5"
+     stroke-linecap="round"
+     id="path991" />
+  <!-- Eyes -->
+  <circle
+     cx="360"
+     cy="225"
+     r="12"
+     fill="#FFFF00"
+     stroke="#FF1493"
+     stroke-width="2"
+     id="circle993" />
+  <circle
+     cx="322"
+     cy="223"
+     r="12"
+     fill="#FFFF00"
+     stroke="#FF1493"
+     stroke-width="2"
+     id="circle995" />
+  <!-- Heart eyes -->
+  <path
+     d="M356 222 Q358 218 360 222 Q362 218 364 222 Q364 226 360 229 Q356 226 356 222Z"
+     fill="#FF1493"
+     id="path997" />
+  <path
+     d="M318 220 Q320 216 322 220 Q324 216 326 220 Q326 224 322 227 Q318 224 318 220Z"
+     fill="#FF1493"
+     id="path999" />
+  <!-- Smile -->
+  <path
+     d="M333 303 Q342 312 351 303"
+     fill="none"
+     stroke="#FF1493"
+     stroke-width="2"
+     stroke-linecap="round"
+     id="path1001" />
+  <!-- Blush -->
+  <circle
+     cx="325"
+     cy="298"
+     r="5"
+     fill="#FF1493"
+     opacity="0.3"
+     id="circle1003" />
+  <!-- === HEART between them === -->
+  <g
+     filter="url(#g4)"
+     id="g1007">
+    <path
+       d="M285 265 Q290 250 300 258 Q310 250 315 265 Q315 280 300 295 Q285 280 285 265Z"
+       fill="#FF1493"
+       opacity="0.8"
+       id="path1005" />
+  </g>
+  <!-- Smaller hearts floating up -->
+  <path
+     d="M292 240 Q294 235 296 240 Q298 235 300 240 Q300 245 296 249 Q292 245 292 240Z"
+     fill="#FFD700"
+     opacity="0.5"
+     id="path1009" />
+  <path
+     d="M305 225 Q306.5 222 308 225 Q309.5 222 311 225 Q311 228 308 231 Q305 228 305 225Z"
+     fill="#FF69B4"
+     opacity="0.4"
+     id="path1011" />
+  <path
+     d="M288 215 Q289.5 212 291 215 Q292.5 212 294 215 Q294 218 291 220 Q288 218 288 215Z"
+     fill="#FFE500"
+     opacity="0.35"
+     id="path1013" />
+  <!-- Sparkles around the scene -->
+  <g
+     filter="url(#g4)"
+     opacity="0.5"
+     id="g1021">
+    <polygon
+       points="300,180 302,186 308,186 303,190 305,196 300,192 295,196 297,190 292,186 298,186"
+       fill="#FFE500"
+       id="polygon1015" />
+    <polygon
+       points="150,170 151.5,174 155.5,174 152.5,177 153.5,181 150,178 146.5,181 147.5,177 144.5,174 148.5,174"
+       fill="#FF69B4"
+       id="polygon1017" />
+    <polygon
+       points="450,170 451.5,174 455.5,174 452.5,177 453.5,181 450,178 446.5,181 447.5,177 444.5,174 448.5,174"
+       fill="#FFD700"
+       id="polygon1019" />
+  </g>
+</svg>

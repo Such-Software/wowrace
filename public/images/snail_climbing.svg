@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 500 600"
+   width="500"
+   height="600"
+   version="1.1"
+   id="svg774"
+   sodipodi:docname="snail_climbing.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview776"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="1.7116667"
+     inkscape:cx="163.87537"
+     inkscape:cy="300"
+     inkscape:window-width="3840"
+     inkscape:window-height="2091"
+     inkscape:window-x="3840"
+     inkscape:window-y="32"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg774" />
+  <defs
+     id="defs664">
+    <linearGradient
+       id="wallGrad"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#2A0040"
+         id="stop630" />
+      <stop
+         offset="50%"
+         stop-color="#350050"
+         id="stop632" />
+      <stop
+         offset="100%"
+         stop-color="#2A0040"
+         id="stop634" />
+    </linearGradient>
+    <radialGradient
+       id="shellG2"
+       cx="50%"
+       cy="50%"
+       r="50%">
+      <stop
+         offset="0%"
+         stop-color="#FFF200"
+         id="stop637" />
+      <stop
+         offset="30%"
+         stop-color="#FF69B4"
+         id="stop639" />
+      <stop
+         offset="55%"
+         stop-color="#FFD700"
+         id="stop641" />
+      <stop
+         offset="80%"
+         stop-color="#FF1493"
+         id="stop643" />
+      <stop
+         offset="100%"
+         stop-color="#FFB300"
+         id="stop645" />
+    </radialGradient>
+    <linearGradient
+       id="bodyG2"
+       x1="0%"
+       y1="0%"
+       x2="0%"
+       y2="100%">
+      <stop
+         offset="0%"
+         stop-color="#FFD700"
+         id="stop648" />
+      <stop
+         offset="40%"
+         stop-color="#FF69B4"
+         id="stop650" />
+      <stop
+         offset="100%"
+         stop-color="#FF1493"
+         id="stop652" />
+    </linearGradient>
+    <filter
+       id="gl2"
+       x="-2.9459164"
+       y="-0.3"
+       width="6.8899866"
+       height="1.6">
+      <feGaussianBlur
+         stdDeviation="3"
+         result="b"
+         id="feGaussianBlur655" />
+      <feMerge
+         id="feMerge661">
+        <feMergeNode
+           in="b"
+           id="feMergeNode657" />
+        <feMergeNode
+           in="SourceGraphic"
+           id="feMergeNode659" />
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Background - dark wall surface -->
+  <!-- Wall texture lines -->
+  <!-- Slime trail going down the wall -->
+  <path
+     d="M250 580 L250 600"
+     fill="none"
+     stroke="#FFD700"
+     stroke-width="30"
+     opacity="0.15"
+     stroke-linecap="round"
+     id="path692" />
+  <path
+     d="M248 400 Q252 450 247 500 Q250 550 250 600"
+     fill="none"
+     stroke="#FFE500"
+     stroke-width="12"
+     opacity="0.2"
+     stroke-linecap="round"
+     id="path694" />
+  <path
+     d="M250 420 Q253 460 248 510 Q251 560 250 600"
+     fill="none"
+     stroke="#FFFF00"
+     stroke-width="4"
+     opacity="0.3"
+     stroke-linecap="round"
+     filter="url(#gl2)"
+     id="path696" />
+  <!-- BODY - vertical, stretched upward, climbing the wall -->
+  <!-- Foot/body elongated vertically -->
+  <path
+     d="M210 400 Q200 350 210 280 Q220 230 250 190 Q280 230 290 280 Q300 350 290 400 Q270 420 250 425 Q230 420 210 400Z"
+     fill="url(#bodyG2)"
+     stroke="#FF1493"
+     stroke-width="2"
+     id="path698" />
+  <!-- Body texture - horizontal wave bands -->
+  <path
+     d="M215 380 Q250 370 285 380"
+     fill="none"
+     stroke="#FFFF00"
+     stroke-width="1.5"
+     opacity="0.4"
+     id="path700" />
+  <path
+     d="M212 350 Q250 340 288 350"
+     fill="none"
+     stroke="#FFD700"
+     stroke-width="1.5"
+     opacity="0.4"
+     id="path702" />
+  <path
+     d="M215 320 Q250 310 285 320"
+     fill="none"
+     stroke="#FFFF00"
+     stroke-width="1.5"
+     opacity="0.4"
+     id="path704" />
+  <path
+     d="M218 290 Q250 280 282 290"
+     fill="none"
+     stroke="#FFD700"
+     stroke-width="1.5"
+     opacity="0.4"
+     id="path706" />
+  <path
+     d="M225 260 Q250 250 275 260"
+     fill="none"
+     stroke="#FFFF00"
+     stroke-width="1.5"
+     opacity="0.4"
+     id="path708" />
+  <!-- Foot ripple at bottom -->
+  <ellipse
+     cx="250"
+     cy="415"
+     rx="42"
+     ry="10"
+     fill="#FF1493"
+     opacity="0.3"
+     id="ellipse710" />
+  <!-- Eye stalks - splayed out to the sides from top of body, facing viewer -->
+  <path
+     d="M235 200 Q200 160 165 130"
+     fill="none"
+     stroke="#FFB6C1"
+     stroke-width="7"
+     stroke-linecap="round"
+     id="path712" />
+  <path
+     d="M265 200 Q300 160 335 130"
+     fill="none"
+     stroke="#FFB6C1"
+     stroke-width="7"
+     stroke-linecap="round"
+     id="path714" />
+  <!-- Eyes - big, facing forward at the viewer -->
+  <circle
+     cx="160"
+     cy="125"
+     r="22"
+     fill="#FFFF00"
+     stroke="#FF1493"
+     stroke-width="3"
+     filter="url(#gl2)"
+     id="circle716" />
+  <circle
+     cx="340"
+     cy="125"
+     r="22"
+     fill="#FFFF00"
+     stroke="#FF1493"
+     stroke-width="3"
+     filter="url(#gl2)"
+     id="circle718" />
+  <!-- Iris -->
+  <circle
+     cx="160"
+     cy="125"
+     r="14"
+     fill="#FF69B4"
+     id="circle720" />
+  <circle
+     cx="340"
+     cy="125"
+     r="14"
+     fill="#FF69B4"
+     id="circle722" />
+  <!-- Pupil -->
+  <circle
+     cx="160"
+     cy="122"
+     r="8"
+     fill="#FF1493"
+     id="circle724" />
+  <circle
+     cx="340"
+     cy="122"
+     r="8"
+     fill="#FF1493"
+     id="circle726" />
+  <!-- Highlight -->
+  <circle
+     cx="165"
+     cy="118"
+     r="4"
+     fill="white"
+     opacity="0.9"
+     id="circle728" />
+  <circle
+     cx="345"
+     cy="118"
+     r="4"
+     fill="white"
+     opacity="0.9"
+     id="circle730" />
+  <circle
+     cx="155"
+     cy="128"
+     r="2"
+     fill="white"
+     opacity="0.6"
+     id="circle732" />
+  <circle
+     cx="335"
+     cy="128"
+     r="2"
+     fill="white"
+     opacity="0.6"
+     id="circle734" />
+  <!-- Lower tentacles -->
+  <path
+     d="M238 210 Q215 195 195 180"
+     fill="none"
+     stroke="#FFB6C1"
+     stroke-width="4"
+     stroke-linecap="round"
+     id="path736" />
+  <path
+     d="M262 210 Q285 195 305 180"
+     fill="none"
+     stroke="#FFB6C1"
+     stroke-width="4"
+     stroke-linecap="round"
+     id="path738" />
+  <!-- Mouth - little smile facing viewer -->
+  <path
+     d="M238 225 Q250 238 262 225"
+     fill="none"
+     stroke="#FF1493"
+     stroke-width="2.5"
+     stroke-linecap="round"
+     id="path740" />
+  <!-- SHELL - behind the body, viewed from front so it's a big circle -->
+  <circle
+     cx="250"
+     cy="340"
+     r="105"
+     fill="url(#shellG2)"
+     stroke="#FF1493"
+     stroke-width="3"
+     id="circle742" />
+  <!-- Shell spiral seen from front (somewhat foreshortened) -->
+  <ellipse
+     cx="250"
+     cy="340"
+     r="90"
+     ry="85"
+     fill="none"
+     stroke="#FFFF00"
+     stroke-width="2"
+     opacity="0.4"
+     stroke-dasharray="10 8"
+     id="ellipse744" />
+  <ellipse
+     cx="255"
+     cy="338"
+     r="68"
+     ry="65"
+     fill="none"
+     stroke="#FF69B4"
+     stroke-width="2"
+     opacity="0.5"
+     stroke-dasharray="8 10"
+     id="ellipse746" />
+  <ellipse
+     cx="258"
+     cy="336"
+     r="48"
+     ry="45"
+     fill="none"
+     stroke="#FFD700"
+     stroke-width="2"
+     opacity="0.6"
+     stroke-dasharray="6 8"
+     id="ellipse748" />
+  <ellipse
+     cx="260"
+     cy="335"
+     r="28"
+     ry="26"
+     fill="none"
+     stroke="#FF1493"
+     stroke-width="2"
+     opacity="0.7"
+     id="ellipse750" />
+  <circle
+     cx="262"
+     cy="334"
+     r="12"
+     fill="#FFFF00"
+     opacity="0.6"
+     filter="url(#gl2)"
+     id="circle752" />
+  <!-- Shell highlight/sheen -->
+  <ellipse
+     cx="220"
+     cy="300"
+     rx="30"
+     ry="20"
+     fill="white"
+     opacity="0.08"
+     transform="rotate(-20 220 300)"
+     id="ellipse754" />
+  <!-- Psychedelic emanation lines from shell -->
+  <g
+     opacity="0.3"
+     filter="url(#gl2)"
+     id="g772">
+    <line
+       x1="250"
+       y1="235"
+       x2="250"
+       y2="215"
+       stroke="#FFFF00"
+       stroke-width="2"
+       id="line756" />
+    <line
+       x1="155"
+       y1="290"
+       x2="135"
+       y2="275"
+       stroke="#FF69B4"
+       stroke-width="2"
+       id="line758" />
+    <line
+       x1="345"
+       y1="290"
+       x2="365"
+       y2="275"
+       stroke="#FF69B4"
+       stroke-width="2"
+       id="line760" />
+    <line
+       x1="155"
+       y1="390"
+       x2="130"
+       y2="405"
+       stroke="#FFD700"
+       stroke-width="2"
+       id="line762" />
+    <line
+       x1="345"
+       y1="390"
+       x2="370"
+       y2="405"
+       stroke="#FFD700"
+       stroke-width="2"
+       id="line764" />
+    <line
+       x1="250"
+       y1="445"
+       x2="250"
+       y2="465"
+       stroke="#FFFF00"
+       stroke-width="2"
+       id="line766" />
+    <line
+       x1="160"
+       y1="340"
+       x2="135"
+       y2="340"
+       stroke="#FFE500"
+       stroke-width="2"
+       id="line768" />
+    <line
+       x1="340"
+       y1="340"
+       x2="365"
+       y2="340"
+       stroke="#FFE500"
+       stroke-width="2"
+       id="line770" />
+  </g>
+</svg>

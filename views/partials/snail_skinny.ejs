@@ -1,0 +1,92 @@
+<%
+    const upperChar = snailChar.toUpperCase();
+    const size = typeof snailSize !== 'undefined' ? snailSize : 44;
+    const half = size / 2;
+    const p = palette;
+    const cssVars = `--shell1:${p.shell1};--shell2:${p.shell2};--shell3:${p.shell3};--shell-band1:${p['shell-band1']};--shell-band2:${p['shell-band2']};--shell-band3:${p['shell-band3']};--body1:${p.body1};--body2:${p.body2};--body-dark:${p['body-dark']};--tentacle:${p.tentacle};--ooze:${p.ooze};--ooze2:${p.ooze2};--texture:${p.texture}`;
+    const delay = (snailIndex * 0.15).toFixed(2);
+%>
+<svg x="<%= (sx - half).toFixed(1) %>" y="<%= (sy - half).toFixed(1) %>"
+     width="<%= size %>" height="<%= size %>"
+     viewBox="0 0 200 200"
+     class="snail-svg v-skinny<%= isWinner ? ' snail-winner-svg' : '' %><%= isUserBet ? ' snail-mine-svg' : '' %>"
+     style="<%= cssVars %>;overflow:visible">
+
+    <g class="ooze-trail" style="animation-delay:<%= delay %>s">
+        <path d="M96 170 Q98 178 100 184 Q102 178 104 170" fill="var(--ooze)" opacity="0.25"/>
+        <ellipse cx="100" cy="183" rx="6" ry="3" fill="var(--ooze)" opacity="0.2"/>
+        <ellipse cx="100" cy="190" rx="4" ry="2" fill="var(--ooze2)" opacity="0.12"/>
+        <ellipse cx="99" cy="196" rx="3" ry="1.5" fill="var(--ooze)" opacity="0.08"/>
+    </g>
+
+    <g class="body-group" style="animation-delay:<%= delay %>s">
+        <path d="M100 172 Q88 168 78 155 Q66 138 64 115 Q62 95 66 78 Q72 64 84 55 Q92 48 100 45 Q108 48 116 55 Q128 64 134 78 Q138 95 136 115 Q134 138 122 155 Q112 168 100 172Z" fill="var(--body2)" opacity="0.45"/>
+        <path d="M100 170 Q90 166 80 152 Q68 136 66 115 Q64 96 68 80 Q74 66 86 57 Q93 50 100 47 Q107 50 114 57 Q126 66 132 80 Q136 96 134 115 Q132 136 120 152 Q110 166 100 170Z" fill="var(--body1)"/>
+        <g class="skin-tex" fill="none" stroke="var(--texture)" stroke-width="0.4" opacity="0.3">
+            <path d="M100 50 Q96 70 93 95 Q91 120 93 145 Q96 160 100 168"/>
+            <path d="M100 50 Q104 70 107 95 Q109 120 107 145 Q104 160 100 168"/>
+            <path d="M90 55 Q82 75 78 100 Q76 125 80 145 Q86 158 94 165"/>
+            <path d="M110 55 Q118 75 122 100 Q124 125 120 145 Q114 158 106 165"/>
+            <path d="M82 60 Q72 80 70 105 Q68 128 74 148 Q80 158 88 163"/>
+            <path d="M118 60 Q128 80 130 105 Q132 128 126 148 Q120 158 112 163"/>
+            <path d="M74 82 Q86 78 100 77 Q114 78 126 82"/>
+            <path d="M66 105 Q82 100 100 99 Q118 100 134 105"/>
+            <path d="M68 125 Q84 120 100 119 Q116 120 132 125"/>
+            <path d="M76 145 Q88 140 100 139 Q112 140 124 145"/>
+        </g>
+        <g fill="var(--body-dark)" opacity="0.12">
+            <circle cx="82" cy="78" r="1.2"/><circle cx="118" cy="78" r="1.2"/>
+            <circle cx="74" cy="100" r="1"/><circle cx="126" cy="100" r="1"/>
+            <circle cx="78" cy="120" r="1.2"/><circle cx="122" cy="120" r="1.2"/>
+            <circle cx="84" cy="140" r="1"/><circle cx="116" cy="140" r="1"/>
+            <circle cx="70" cy="88" r="0.8"/><circle cx="130" cy="88" r="0.8"/>
+            <circle cx="72" cy="112" r="1"/><circle cx="128" cy="112" r="1"/>
+            <circle cx="90" cy="150" r="0.8"/><circle cx="110" cy="150" r="0.8"/>
+        </g>
+        <ellipse cx="100" cy="53" rx="14" ry="8" fill="var(--body-dark)" opacity="0.12"/>
+    </g>
+
+    <g class="tent-upper-l" style="animation-delay:<%= delay %>s">
+        <path d="M94 52 Q86 34 80 20" fill="none" stroke="var(--tentacle)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="80" cy="18" r="2.5" fill="var(--body2)" stroke="var(--body-dark)" stroke-width="0.7"/>
+        <circle cx="80" cy="18" r="1" fill="var(--body-dark)" opacity="0.7"/>
+    </g>
+    <g class="tent-upper-r" style="animation-delay:<%= (parseFloat(delay) + 0.15).toFixed(2) %>s">
+        <path d="M106 52 Q114 34 120 20" fill="none" stroke="var(--tentacle)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="120" cy="18" r="2.5" fill="var(--body2)" stroke="var(--body-dark)" stroke-width="0.7"/>
+        <circle cx="120" cy="18" r="1" fill="var(--body-dark)" opacity="0.7"/>
+    </g>
+    <g class="tent-lower-l" style="animation-delay:<%= (parseFloat(delay) + 0.3).toFixed(2) %>s">
+        <path d="M95 58 Q89 48 84 40" fill="none" stroke="var(--tentacle)" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g class="tent-lower-r" style="animation-delay:<%= (parseFloat(delay) + 0.35).toFixed(2) %>s">
+        <path d="M105 58 Q111 48 116 40" fill="none" stroke="var(--tentacle)" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+
+    <g class="shell-group" style="animation-delay:<%= delay %>s">
+        <ellipse cx="100" cy="100" rx="28" ry="24" fill="var(--body-dark)" opacity="0.12"/>
+        <ellipse cx="100" cy="96" rx="26" ry="22" fill="var(--shell1)"/>
+        <path d="M78 90 Q86 78 100 75 Q114 78 122 90" fill="none" stroke="var(--shell-band1)" stroke-width="1.5" opacity="0.6"/>
+        <path d="M82 98 Q88 86 100 83 Q112 86 118 98" fill="none" stroke="var(--shell-band2)" stroke-width="1.3" opacity="0.5"/>
+        <path d="M86 104 Q92 94 100 91 Q108 94 114 104" fill="none" stroke="var(--shell-band3)" stroke-width="1" opacity="0.5"/>
+        <ellipse cx="100" cy="99" rx="8" ry="7" fill="var(--shell2)" opacity="0.5"/>
+        <ellipse cx="100" cy="100" rx="4" ry="3.5" fill="var(--shell-band1)" opacity="0.4"/>
+        <circle cx="100" cy="101" r="1.5" fill="var(--shell2)" opacity="0.5"/>
+        <ellipse cx="92" cy="84" rx="10" ry="6" fill="white" opacity="0.12" transform="rotate(-18 92 84)"/>
+        <path d="M76 95 Q84 78 100 74 Q116 78 124 95" fill="none" stroke="var(--shell2)" stroke-width="2" opacity="0.4"/>
+        <path d="M80 100 Q88 84 100 80 Q112 84 120 100" fill="none" stroke="var(--shell3)" stroke-width="1.5" opacity="0.35"/>
+    </g>
+
+    <text x="100" y="116" text-anchor="middle" font-size="58" font-weight="bold"
+          fill="#fff" font-family="monospace" opacity="0.95"
+          stroke="#000" stroke-width="2.5"><%= upperChar %></text>
+    <% if (isWinner) { %>
+    <circle cx="100" cy="100" r="98" fill="none" stroke="gold" stroke-width="3" opacity="0.5">
+        <animate attributeName="opacity" values="0.5;0.2;0.5" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <text x="100" y="20" text-anchor="middle" font-size="30">&#x1F451;</text>
+    <% } %>
+    <% if (isUserBet) { %>
+    <circle cx="100" cy="100" r="96" fill="none" stroke="#fff" stroke-width="2.5" opacity="0.5" stroke-dasharray="10 5"/>
+    <% } %>
+</svg>

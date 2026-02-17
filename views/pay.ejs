@@ -1,0 +1,41 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="pay-page">
+    <h2>Payment Required</h2>
+
+    <div class="payment-card">
+        <div class="payment-info">
+            <p>You're betting on snails:
+                <% snails.forEach(function(s) { %>
+                <span class="snail-badge" style="color: <%= snailColors[parseInt(s, 16)] %>"><%= s.toUpperCase() %></span>
+                <% }); %>
+            </p>
+            <p class="payment-amount">
+                Amount: <strong><%= amountDisplay %> <%= crypto.type %></strong>
+            </p>
+        </div>
+
+        <div class="qr-section">
+            <img src="<%= qrDataUrl %>" alt="Payment QR Code" class="qr-code">
+        </div>
+
+        <div class="address-section">
+            <label>Send to this address:</label>
+            <div class="address-display">
+                <code class="payment-address"><%= payment.subaddress %></code>
+            </div>
+        </div>
+
+        <div class="payment-status">
+            <div class="status-waiting">
+                <span class="spinner"></span>
+                Waiting for payment...
+            </div>
+            <p class="status-hint">This page refreshes automatically every <%= refreshInterval %> seconds.</p>
+            <p><a href="" class="refresh-link">Refresh now</a> | <a href="/play">Cancel</a></p>
+        </div>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

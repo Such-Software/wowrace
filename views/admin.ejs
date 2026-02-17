@@ -1,0 +1,118 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main style="max-width: 1000px; margin: 0 auto; padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Admin Dashboard</h2>
+        <a href="/admin/logout" style="font-size: 12px; color: var(--text-muted);">Logout</a>
+    </div>
+
+    <!-- Status Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 24px;">
+        <div class="admin-card">
+            <h4>Wallet Balance</h4>
+            <div class="admin-big-num"><%= formatAtomic(walletBalance.unlocked_balance, crypto.decimals) %> <%= crypto.type %></div>
+            <% if (walletBalance.balance !== walletBalance.unlocked_balance) { %>
+            <div class="admin-sub">Locked: <%= formatAtomic(walletBalance.balance - walletBalance.unlocked_balance, crypto.decimals) %></div>
+            <% } %>
+            <% if (walletBalance.error) { %>
+            <div class="admin-sub" style="color: var(--red);">Error: <%= walletBalance.error %></div>
+            <% } %>
+        </div>
+
+        <div class="admin-card">
+            <h4>Races</h4>
+            <div class="admin-big-num"><%= raceStats.finished %></div>
+            <div class="admin-sub">finished</div>
+            <% if (parseInt(raceStats.racing) > 0) { %>
+            <div class="admin-sub" style="color: var(--text-accent);"><%= raceStats.racing %> racing</div>
+            <% } %>
+            <% if (parseInt(raceStats.betting) > 0) { %>
+            <div class="admin-sub" style="color: var(--green-bright);"><%= raceStats.betting %> betting</div>
+            <% } %>
+        </div>
+
+        <div class="admin-card">
+            <h4>Bets</h4>
+            <div class="admin-big-num"><%= betStats.player_bets %></div>
+            <div class="admin-sub">player bets</div>
+            <div class="admin-sub"><%= betStats.house_bets %> house fills</div>
+        </div>
+
+        <div class="admin-card">
+            <h4>Payouts</h4>
+            <div class="admin-big-num"><%= payoutStats.completed %></div>
+            <div class="admin-sub">completed</div>
+            <div class="admin-sub">Total paid: <%= formatAtomic(parseInt(payoutStats.total_paid), crypto.decimals) %> <%= crypto.type %></div>
+            <% if (parseInt(payoutStats.pending) > 0) { %>
+            <div class="admin-sub" style="color: var(--text-accent);"><%= payoutStats.pending %> pending</div>
+            <% } %>
+            <% if (parseInt(payoutStats.failed) > 0) { %>
+            <div class="admin-sub" style="color: var(--red);"><%= payoutStats.failed %> failed</div>
+            <% } %>
+        </div>
+
+        <div class="admin-card">
+            <h4>Users</h4>
+            <div class="admin-big-num"><%= userStats.with_address %></div>
+            <div class="admin-sub">with payout address</div>
+            <div class="admin-sub"><%= userStats.total_users %> total sessions</div>
+        </div>
+
+        <div class="admin-card">
+            <h4>System</h4>
+            <div class="admin-sub">Block: <strong style="color: var(--text-primary);"><%= currentBlock %></strong></div>
+            <div class="admin-sub">Race: <strong style="color: var(--text-primary);">#<%= raceNumber %></strong></div>
+            <div class="admin-sub">Phase: <strong style="color: var(--text-primary);"><%= phase %></strong> (<%= blocksRemaining %> left)</div>
+            <div class="admin-sub">Daemon: <span style="color: <%= daemonStatus.failoverActive ? 'var(--red)' : 'var(--green)' %>;"><%= daemonStatus.failoverActive ? 'FAILOVER' : 'OK' %></span></div>
+            <div class="admin-sub">Wallet: <span style="color: <%= walletStatus.healthy ? 'var(--green)' : 'var(--red)' %>;"><%= walletStatus.healthy ? 'OK' : 'DOWN' %></span></div>
+        </div>
+    </div>
+
+    <!-- Pending Payments -->
+    <% if (pendingPayments.length > 0) { %>
+    <div style="margin-bottom: 24px;">
+        <h3 style="margin-bottom: 10px;">Pending Payments</h3>
+        <table class="admin-table">
+            <tr><th>Race</th><th>Snails</th><th>Amount</th><th>Status</th><th>Created</th></tr>
+            <% pendingPayments.forEach(function(p) { %>
+            <tr>
+                <td>#<%= p.race_number %></td>
+                <td><%= p.snails %></td>
+                <td><%= formatAtomic(p.expected_amount, crypto.decimals) %></td>
+                <td><%= p.status %></td>
+                <td><%= new Date(p.created_at).toLocaleString() %></td>
+            </tr>
+            <% }); %>
+        </table>
+    </div>
+    <% } %>
+
+    <!-- Recent Payouts -->
+    <h3 style="margin-bottom: 10px;">Recent Payouts</h3>
+    <% if (payouts.length === 0) { %>
+    <p style="color: var(--text-muted);">No payouts yet.</p>
+    <% } else { %>
+    <table class="admin-table">
+        <tr><th>Race</th><th>Amount</th><th>Address</th><th>Status</th><th>TX</th><th>Time</th></tr>
+        <% payouts.forEach(function(p) { %>
+        <tr>
+            <td>#<%= p.race_number %></td>
+            <td><%= formatAtomic(p.amount, crypto.decimals) %> <%= crypto.type %></td>
+            <td style="font-size: 10px; max-width: 140px; overflow: hidden; text-overflow: ellipsis;">
+                <%= p.payout_address ? p.payout_address.substring(0, 8) + '...' + p.payout_address.slice(-6) : 'N/A' %>
+            </td>
+            <td>
+                <span class="payout-status payout-<%= p.status %>"><%= p.status %></span>
+            </td>
+            <td style="font-size: 10px; max-width: 100px; overflow: hidden; text-overflow: ellipsis;">
+                <%= p.tx_hash ? p.tx_hash.substring(0, 12) + '...' : '-' %>
+            </td>
+            <td style="font-size: 11px;"><%= p.created_at ? new Date(p.created_at).toLocaleString() : '-' %></td>
+        </tr>
+        <% }); %>
+    </table>
+    <% } %>
+</main>
+
+<%- include('partials/footer') %>

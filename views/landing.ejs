@@ -1,0 +1,249 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="landing-page">
+    <section class="hero">
+        <h1>WOWRACE</h1>
+        <p class="tagline">Blockchain-Powered Snail Racing</p>
+
+        <div class="hero-snails">
+            <% for (let i = 0; i < 16; i++) { %>
+            <div class="hero-snail" style="background: <%= snailColors[i] %>"><%= hexChars[i].toUpperCase() %></div>
+            <% } %>
+        </div>
+
+        <div class="hero-status">
+            <span class="phase-<%= phase %>"><%= phase.toUpperCase() %></span>
+            &mdash; Race #<%= raceNumber %> &mdash;
+            <strong><%= blocksRemaining %></strong> blocks remaining
+        </div>
+
+        <div class="hero-snail-art">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="120" height="120" class="landing-snail">
+                <style>
+                    .ls-body { animation: ls-creep 1.8s ease-in-out infinite; transform-origin: 100px 110px; }
+                    .ls-tentL { animation: ls-swayL 2s ease-in-out infinite; transform-origin: 88px 62px; }
+                    .ls-tentR { animation: ls-swayR 2s ease-in-out infinite 0.2s; transform-origin: 112px 62px; }
+                    .ls-shell { animation: ls-rock 2.5s ease-in-out infinite; transform-origin: 100px 100px; }
+                    @keyframes ls-creep { 0%,100%{transform:scaleY(1) scaleX(1)} 35%{transform:scaleY(1.015) scaleX(0.99)} 70%{transform:scaleY(0.985) scaleX(1.01)} }
+                    @keyframes ls-swayL { 0%,100%{transform:rotate(0)} 50%{transform:rotate(-4deg)} }
+                    @keyframes ls-swayR { 0%,100%{transform:rotate(0)} 50%{transform:rotate(4deg)} }
+                    @keyframes ls-rock { 0%,100%{transform:rotate(0) translateY(0)} 50%{transform:rotate(.6deg) translateY(-.5px)} }
+                </style>
+                <g class="ls-body">
+                    <path d="M100 160 Q85 155 72 140 Q60 125 58 108 Q56 92 62 78 Q68 68 80 60 Q90 54 100 50 Q110 54 120 60 Q132 68 138 78 Q144 92 142 108 Q140 125 128 140 Q115 155 100 160Z" fill="#FF69B4"/>
+                    <path d="M100 162 Q82 157 68 142 Q54 126 52 106 Q50 88 58 74 Q65 63 78 56 Q90 50 100 46 Q110 50 122 56 Q135 63 142 74 Q150 88 148 106 Q146 126 132 142 Q118 157 100 162Z" fill="#FF85C2" opacity="0.5"/>
+                </g>
+                <g class="ls-tentL">
+                    <path d="M90 62 Q82 45 76 32" fill="none" stroke="#FFB6C1" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="76" cy="30" r="3" fill="#FF85C2" stroke="#CC1177" stroke-width="0.8"/>
+                </g>
+                <g class="ls-tentR">
+                    <path d="M110 62 Q118 45 124 32" fill="none" stroke="#FFB6C1" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="124" cy="30" r="3" fill="#FF85C2" stroke="#CC1177" stroke-width="0.8"/>
+                </g>
+                <g class="ls-shell">
+                    <ellipse cx="100" cy="102" rx="32" ry="28" fill="#FFD700"/>
+                    <path d="M72 95 Q80 82 100 78 Q120 82 128 95" fill="none" stroke="#FFAA00" stroke-width="1.8" opacity="0.6"/>
+                    <path d="M76 104 Q84 88 100 84 Q116 88 124 104" fill="none" stroke="#FF69B4" stroke-width="1.5" opacity="0.5"/>
+                    <ellipse cx="100" cy="105" rx="10" ry="9" fill="#FFD700" opacity="0.5"/>
+                    <ellipse cx="90" cy="88" rx="14" ry="8" fill="white" opacity="0.12" transform="rotate(-20 90 88)"/>
+                </g>
+            </svg>
+        </div>
+
+        <a href="/play" class="cta-button">ENTER THE RACE</a>
+    </section>
+
+    <!-- Decorative corner snails -->
+    <div class="deco-snail deco-top-right">
+        <img src="/images/snail_climbing.svg" alt="">
+    </div>
+    <div class="deco-snail deco-bottom-left">
+        <img src="/images/snail_sleeping.svg" alt="">
+    </div>
+
+    <section class="info-section">
+        <h2>What is WowRace?</h2>
+        <p>
+            WowRace is a provably fair snail racing game powered by the
+            <strong>Wownero blockchain</strong>. Sixteen snails &mdash; labeled
+            <strong>0</strong> through <strong>F</strong> (hexadecimal) &mdash;
+            race outward on concentric rings. Their movement is determined entirely
+            by real block hashes, making every race transparent and verifiable.
+        </p>
+        <p>
+            No JavaScript required. No accounts. No tracking. Just you, your snails,
+            and the blockchain. Built to run over <strong>Tor</strong> for maximum privacy.
+        </p>
+    </section>
+
+    <div class="section-divider">
+        <img src="/images/snail2.svg" alt="" class="divider-snail divider-snail-right">
+    </div>
+
+    <section class="info-section">
+        <h2>How It Works</h2>
+        <p>The game runs on a <strong>20-block cycle</strong> that repeats forever:</p>
+        <ol>
+            <li>
+                <strong>Betting Period (10 blocks)</strong> &mdash;
+                Pick your snails and place your bets. Each snail costs
+                <strong><%= formatAtomic(config.betAmount, crypto.decimals) %> <%= crypto.type %></strong>.
+                You can bet on multiple snails in a single transaction.
+                Any snails that aren't claimed by a player are played by the house.
+            </li>
+            <li>
+                <strong>Racing Period (10 blocks)</strong> &mdash;
+                The race begins! Each new block's hash determines how all 16 snails move.
+                The last character of the block hash is compared to each snail's hex digit.
+                Watch them race outward across 16 concentric rings.
+            </li>
+            <li>
+                <strong>Winner!</strong> &mdash;
+                The first snail to reach the outer ring (ring 16) wins immediately.
+                If no snail reaches it after 10 blocks, the furthest one wins.
+                Winners get <strong><%= config.payoutMultiplier %>x</strong> their bet back.
+            </li>
+        </ol>
+    </section>
+
+    <section class="info-section">
+        <h2>How Snails Move</h2>
+        <p>
+            Each block during the race has a hash ending in a hex character (0-F).
+            The <strong>circular distance</strong> between that character and each snail's
+            character determines how far the snail moves:
+        </p>
+        <table class="movement-table">
+            <tr>
+                <th>Distance</th>
+                <th>Example (for snail A)</th>
+                <th>Movement</th>
+            </tr>
+            <tr>
+                <td>0 (exact match)</td>
+                <td>Hash char: A</td>
+                <td class="positive">+3 rings</td>
+            </tr>
+            <tr>
+                <td>1-2 (close)</td>
+                <td>Hash char: 9, B, 8, C</td>
+                <td class="positive">+2 rings</td>
+            </tr>
+            <tr>
+                <td>3-4 (medium)</td>
+                <td>Hash char: 7, D, 6, E</td>
+                <td class="positive">+1 ring</td>
+            </tr>
+            <tr>
+                <td>5-6 (far)</td>
+                <td>Hash char: 5, F, 4, 0</td>
+                <td class="neutral">no move</td>
+            </tr>
+            <tr>
+                <td>7-8 (opposite)</td>
+                <td>Hash char: 3, 1, 2</td>
+                <td class="negative">-1 ring</td>
+            </tr>
+        </table>
+        <p>
+            The hex digits wrap around in a circle: after F comes 0 again.
+            So the maximum distance between any two characters is 8.
+        </p>
+
+        <div class="hex-wheel">
+            <svg viewBox="0 0 200 200" width="200" height="200">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="#1a3a1a" stroke-width="1"/>
+                <% for (let i = 0; i < 16; i++) { %>
+                <%
+                    const angle = (i * 22.5 - 90) * (Math.PI / 180);
+                    const x = 100 + Math.cos(angle) * 80;
+                    const y = 100 + Math.sin(angle) * 80;
+                %>
+                <circle cx="<%= x.toFixed(1) %>" cy="<%= y.toFixed(1) %>" r="14"
+                        fill="<%= snailColors[i] %>" opacity="0.8"/>
+                <text x="<%= x.toFixed(1) %>" y="<%= (y + 4).toFixed(1) %>"
+                      text-anchor="middle" font-size="11" font-weight="bold"
+                      fill="#fff" font-family="monospace"><%= hexChars[i].toUpperCase() %></text>
+                <% } %>
+            </svg>
+            <p style="font-size: 11px; color: #666;">The hex wheel &mdash; adjacent chars are close, opposite chars are far</p>
+        </div>
+    </section>
+
+    <div class="section-divider">
+        <img src="/images/snail3.svg" alt="" class="divider-snail divider-snail-left">
+    </div>
+
+    <section class="info-section">
+        <h2>How to Play</h2>
+        <ol>
+            <li>Go to the <a href="/play">Play</a> page during a betting period</li>
+            <li>Select one or more snails you want to bet on</li>
+            <li>Send the displayed amount of <%= crypto.type %> to the payment address</li>
+            <li>Once your payment is detected, your bets are locked in</li>
+            <li>Watch the race unfold as new blocks are found</li>
+            <li>If your snail wins, your payout is sent automatically to your set address</li>
+        </ol>
+        <p>
+            <strong>Tip:</strong> Set your payout address before betting so winnings
+            can be sent automatically.
+        </p>
+    </section>
+
+    <section class="info-section">
+        <h2>Sessions &amp; Tor Browser</h2>
+        <p>
+            WowRace identifies you using a <strong>server-side session cookie</strong>.
+            No accounts, no passwords &mdash; just a cookie.
+        </p>
+        <p>
+            <strong>Important for Tor users:</strong> Tor Browser clears cookies when you
+            close it or click &ldquo;New Identity.&rdquo; If that happens, your session
+            (bets, payout address) will appear lost.
+        </p>
+        <p>
+            <strong>To recover:</strong> simply re-enter your payout address on the
+            Play page. WowRace will recognize it and restore your previous session,
+            including all your bet history and pending payouts.
+        </p>
+        <ul>
+            <li>Don't close Tor Browser while waiting for a race to finish</li>
+            <li>If you do lose your session, just enter the same payout address to get it back</li>
+            <li>Your bets and payouts are stored server-side &mdash; nothing is lost, only the link to your browser</li>
+        </ul>
+    </section>
+
+    <div class="section-divider">
+        <img src="/images/snail1.svg" alt="" class="divider-snail divider-snail-right">
+    </div>
+
+    <section class="info-section">
+        <h2>Provably Fair</h2>
+        <p>
+            Every aspect of WowRace is determined by publicly verifiable blockchain data:
+        </p>
+        <ul>
+            <li>Block hashes are generated by the Wownero network &mdash; nobody can predict or manipulate them</li>
+            <li>The movement algorithm is open source and deterministic</li>
+            <li>Race results can be independently verified by anyone with access to the blockchain</li>
+            <li>There is no hidden server-side randomness</li>
+        </ul>
+        <p>
+            The race number and phase are computed directly from the block height:
+            <code>raceNumber = floor(blockHeight / 20)</code>,
+            <code>phase = blockHeight % 20 &lt; 10 ? betting : racing</code>.
+        </p>
+    </section>
+
+    <section class="hero" style="border-top: 1px solid var(--border); border-bottom: none; padding-top: 30px;">
+        <div class="hypnotoad-section">
+            <img src="/images/hypnotoad.webp" alt="ALL GLORY TO THE HYPNOTOAD" class="hypnotoad" width="180">
+            <p class="hypnotoad-text">ALL GLORY TO THE HYPNOTOAD</p>
+        </div>
+        <a href="/play" class="cta-button">LET'S RACE</a>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

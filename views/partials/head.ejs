@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <% if (typeof refreshInterval !== 'undefined' && refreshInterval > 0) { %>
+    <meta http-equiv="refresh" content="<%= refreshInterval %>">
+    <% } %>
+    <title><%= typeof pageTitle !== 'undefined' ? pageTitle : 'WowRace' %></title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>

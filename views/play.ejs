@@ -1,0 +1,97 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="play-page">
+    <% if (error) { %>
+    <div class="alert alert-error">
+        <% if (error === 'no_snails') { %>Select at least one snail to bet on.
+        <% } else if (error === 'betting_closed') { %>Betting period has ended. Wait for the next race.
+        <% } else if (error === 'snail_taken') { %>That snail is already taken! Pick another.
+        <% } else if (error === 'no_race') { %>No active race found. Try refreshing.
+        <% } else if (error === 'no_address') { %>Set your payout address below before placing a bet.
+        <% } else if (error === 'invalid_address') { %>Invalid Wownero address.
+        <% } else if (error === 'snail_conflict') { %>Your snails were taken by another player before your payment confirmed. Your payment has been flagged for refund - contact the operator.
+        <% } else if (error === 'payment_expired') { %>Payment expired - the betting period ended.
+        <% } else { %>Something went wrong. Please try again.<% } %>
+    </div>
+    <% } %>
+
+    <% if (success) { %>
+    <div class="alert alert-success"><%= success %></div>
+    <% } %>
+    <% if (addressSet) { %>
+    <div class="alert alert-success">Payout address updated.</div>
+    <% } %>
+    <% if (typeof sessionRecovered !== 'undefined' && sessionRecovered) { %>
+    <div class="alert alert-success">Session recovered! Your previous bets and history have been restored.</div>
+    <% } %>
+
+    <div class="play-layout">
+        <div class="race-area">
+            <h2>Race #<%= raceNumber %>
+                <span class="phase-badge phase-<%= phase %>"><%= phase.toUpperCase() %></span>
+            </h2>
+
+            <%- include('partials/raceTrack') %>
+
+            <% if (blocks.length > 0) { %>
+            <div class="block-log">
+                <h4>Race Blocks</h4>
+                <table class="block-table">
+                    <tr><th>#</th><th>Hash char</th><th>Block</th></tr>
+                    <% blocks.forEach(function(b) { %>
+                    <tr>
+                        <td><%= b.block_sequence + 1 %></td>
+                        <td class="hash-char"><%= b.hash_last_char.toUpperCase() %></td>
+                        <td><%= b.block_height %></td>
+                    </tr>
+                    <% }); %>
+                </table>
+            </div>
+            <% } %>
+
+            <% if (race && race.status === 'finished') { %>
+            <div class="race-result">
+                <h3>Winner: Snail <%= race.winner_snail.toUpperCase() %></h3>
+                <p>Winning block: <%= race.winning_block %></p>
+                <p><a href="/play">Next race &rarr;</a></p>
+            </div>
+            <% } %>
+        </div>
+
+        <div class="sidebar">
+            <%- include('partials/bettingForm') %>
+
+            <% if (userBets.length > 0) { %>
+            <div class="my-bets">
+                <h4>Your Bets</h4>
+                <% userBets.forEach(function(b) { %>
+                <div class="my-bet-item" style="border-left: 3px solid <%= snailColors[parseInt(b.snail, 16)] %>">
+                    Snail <strong><%= b.snail.toUpperCase() %></strong>
+                    &mdash; ring <%= positions[b.snail] || 0 %>
+                </div>
+                <% }); %>
+            </div>
+            <% } %>
+
+            <div class="sidebar-deco">
+                <img src="/images/snail_pair.svg" alt="" class="deco-img-sidebar">
+            </div>
+        </div>
+    </div>
+
+    <!-- Corner decoration / snail runner -->
+    <div class="deco-snail deco-bottom-right">
+        <img src="/images/snail1.svg" alt="">
+    </div>
+
+    <% if (phase === 'betting') { %>
+    <style>
+    <% for (let i = 0; i < 16; i++) { %>
+    .play-page:has(.snail-option:nth-child(<%= i + 1 %>):hover) .deco-bottom-right { --runner-color: <%= snailColors[i] %>; }
+    <% } %>
+    </style>
+    <% } %>
+</main>
+
+<%- include('partials/footer') %>

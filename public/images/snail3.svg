@@ -1,0 +1,763 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 500 400"
+   width="500"
+   height="400"
+   version="1.1"
+   id="svg727"
+   sodipodi:docname="snail3.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview729"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="2.5675"
+     inkscape:cx="97.955209"
+     inkscape:cy="200.77897"
+     inkscape:window-width="3840"
+     inkscape:window-height="2091"
+     inkscape:window-x="3840"
+     inkscape:window-y="32"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg727" />
+  <defs
+     id="defs533">
+    <linearGradient
+       id="bg3"
+       x1="0%"
+       y1="0%"
+       x2="0%"
+       y2="100%">
+      <stop
+         offset="0%"
+         stop-color="#FF69B4"
+         stop-opacity="0.15"
+         id="stop505" />
+      <stop
+         offset="100%"
+         stop-color="#FFD700"
+         stop-opacity="0.15"
+         id="stop507" />
+    </linearGradient>
+    <radialGradient
+       id="shell3"
+       cx="40%"
+       cy="40%"
+       r="60%">
+      <stop
+         offset="0%"
+         stop-color="#FFF700"
+         id="stop510" />
+      <stop
+         offset="20%"
+         stop-color="#FF69B4"
+         id="stop512" />
+      <stop
+         offset="40%"
+         stop-color="#FFCC00"
+         id="stop514" />
+      <stop
+         offset="60%"
+         stop-color="#FF1493"
+         id="stop516" />
+      <stop
+         offset="80%"
+         stop-color="#FFE500"
+         id="stop518" />
+      <stop
+         offset="100%"
+         stop-color="#FF69B4"
+         id="stop520" />
+    </radialGradient>
+    <linearGradient
+       id="body3"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="100%">
+      <stop
+         offset="0%"
+         stop-color="#FF1493"
+         id="stop523" />
+      <stop
+         offset="50%"
+         stop-color="#FFDD00"
+         id="stop525" />
+      <stop
+         offset="100%"
+         stop-color="#FF69B4"
+         id="stop527" />
+    </linearGradient>
+    <pattern
+       id="zigzag"
+       patternUnits="userSpaceOnUse"
+       width="20"
+       height="10">
+      <path
+         d="M0 5 L5 0 L10 5 L15 0 L20 5"
+         fill="none"
+         stroke="#FF1493"
+         stroke-width="1"
+         opacity="0.4"
+         id="path530" />
+    </pattern>
+  </defs>
+  <!-- Background -->
+  <!-- Background flowers -->
+  <g
+     opacity="0.3"
+     id="g575">
+    <!-- Flower 1 -->
+    <circle
+       cx="60"
+       cy="80"
+       r="10"
+       fill="#FF69B4"
+       id="circle539" />
+    <circle
+       cx="60"
+       cy="65"
+       r="7"
+       fill="#FFD700"
+       id="circle541" />
+    <circle
+       cx="60"
+       cy="95"
+       r="7"
+       fill="#FFD700"
+       id="circle543" />
+    <circle
+       cx="45"
+       cy="80"
+       r="7"
+       fill="#FFD700"
+       id="circle545" />
+    <circle
+       cx="75"
+       cy="80"
+       r="7"
+       fill="#FFD700"
+       id="circle547" />
+    <circle
+       cx="60"
+       cy="80"
+       r="5"
+       fill="#FF1493"
+       id="circle549" />
+    <!-- Flower 2 -->
+    <circle
+       cx="440"
+       cy="60"
+       r="8"
+       fill="#FFD700"
+       id="circle551" />
+    <circle
+       cx="440"
+       cy="48"
+       r="6"
+       fill="#FF69B4"
+       id="circle553" />
+    <circle
+       cx="440"
+       cy="72"
+       r="6"
+       fill="#FF69B4"
+       id="circle555" />
+    <circle
+       cx="428"
+       cy="60"
+       r="6"
+       fill="#FF69B4"
+       id="circle557" />
+    <circle
+       cx="452"
+       cy="60"
+       r="6"
+       fill="#FF69B4"
+       id="circle559" />
+    <circle
+       cx="440"
+       cy="60"
+       r="4"
+       fill="#FF1493"
+       id="circle561" />
+    <!-- Flower 3 -->
+    <circle
+       cx="470"
+       cy="300"
+       r="9"
+       fill="#FF69B4"
+       id="circle563" />
+    <circle
+       cx="470"
+       cy="287"
+       r="6.5"
+       fill="#FFDD00"
+       id="circle565" />
+    <circle
+       cx="470"
+       cy="313"
+       r="6.5"
+       fill="#FFDD00"
+       id="circle567" />
+    <circle
+       cx="457"
+       cy="300"
+       r="6.5"
+       fill="#FFDD00"
+       id="circle569" />
+    <circle
+       cx="483"
+       cy="300"
+       r="6.5"
+       fill="#FFDD00"
+       id="circle571" />
+    <circle
+       cx="470"
+       cy="300"
+       r="4.5"
+       fill="#FF1493"
+       id="circle573" />
+  </g>
+  <!-- Slime trail -->
+  <path
+     d="M90 345 Q60 350 30 342 Q10 338 -10 345"
+     fill="none"
+     stroke="#FFD700"
+     stroke-width="6"
+     opacity="0.35"
+     stroke-linecap="round"
+     id="path577" />
+  <!-- Body -->
+  <ellipse
+     cx="225"
+     cy="325"
+     rx="175"
+     ry="40"
+     fill="url(#body3)"
+     id="ellipse579" />
+  <ellipse
+     cx="225"
+     cy="325"
+     rx="175"
+     ry="40"
+     fill="url(#zigzag)"
+     id="ellipse581" />
+  <!-- Body stripes -->
+  <path
+     d="M55 325 Q85 310 115 325"
+     fill="none"
+     stroke="#FFFF00"
+     stroke-width="2.5"
+     opacity="0.6"
+     id="path583" />
+  <path
+     d="M115 325 Q145 340 175 325"
+     fill="none"
+     stroke="#FF69B4"
+     stroke-width="2.5"
+     opacity="0.6"
+     id="path585" />
+  <path
+     d="M175 325 Q205 310 235 325"
+     fill="none"
+     stroke="#FFFF00"
+     stroke-width="2.5"
+     opacity="0.6"
+     id="path587" />
+  <path
+     d="M235 325 Q265 340 295 325"
+     fill="none"
+     stroke="#FF69B4"
+     stroke-width="2.5"
+     opacity="0.6"
+     id="path589" />
+  <path
+     d="M295 325 Q325 310 355 325"
+     fill="none"
+     stroke="#FFFF00"
+     stroke-width="2.5"
+     opacity="0.6"
+     id="path591" />
+  <path
+     d="M355 325 Q375 340 395 325"
+     fill="none"
+     stroke="#FF69B4"
+     stroke-width="2.5"
+     opacity="0.6"
+     id="path593" />
+  <!-- Shell -->
+  <ellipse
+     cx="285"
+     cy="215"
+     rx="110"
+     ry="105"
+     fill="url(#shell3)"
+     stroke="#FF1493"
+     stroke-width="3"
+     id="ellipse595" />
+  <!-- Shell flower patterns -->
+  <g
+     transform="translate(285,215)"
+     id="g667">
+    <!-- Center flower -->
+    <circle
+       cx="0"
+       cy="0"
+       r="15"
+       fill="#FFFF00"
+       opacity="0.8"
+       id="circle597" />
+    <circle
+       cx="0"
+       cy="-18"
+       r="10"
+       fill="#FF69B4"
+       opacity="0.7"
+       id="circle599" />
+    <circle
+       cx="17"
+       cy="-6"
+       r="10"
+       fill="#FF69B4"
+       opacity="0.7"
+       id="circle601" />
+    <circle
+       cx="10"
+       cy="15"
+       r="10"
+       fill="#FF69B4"
+       opacity="0.7"
+       id="circle603" />
+    <circle
+       cx="-10"
+       cy="15"
+       r="10"
+       fill="#FF69B4"
+       opacity="0.7"
+       id="circle605" />
+    <circle
+       cx="-17"
+       cy="-6"
+       r="10"
+       fill="#FF69B4"
+       opacity="0.7"
+       id="circle607" />
+    <circle
+       cx="0"
+       cy="0"
+       r="8"
+       fill="#FF1493"
+       id="circle609" />
+    <!-- Smaller flowers around -->
+    <g
+       transform="translate(-50,-50)"
+       id="g623">
+      <circle
+         cx="0"
+         cy="0"
+         r="6"
+         fill="#FFD700"
+         opacity="0.8"
+         id="circle611" />
+      <circle
+         cx="0"
+         cy="-8"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle613" />
+      <circle
+         cx="7.6"
+         cy="-2.5"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle615" />
+      <circle
+         cx="4.7"
+         cy="6.5"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle617" />
+      <circle
+         cx="-4.7"
+         cy="6.5"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle619" />
+      <circle
+         cx="-7.6"
+         cy="-2.5"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle621" />
+    </g>
+    <g
+       transform="translate(55,-40)"
+       id="g637">
+      <circle
+         cx="0"
+         cy="0"
+         r="6"
+         fill="#FFD700"
+         opacity="0.8"
+         id="circle625" />
+      <circle
+         cx="0"
+         cy="-8"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle627" />
+      <circle
+         cx="7.6"
+         cy="-2.5"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle629" />
+      <circle
+         cx="4.7"
+         cy="6.5"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle631" />
+      <circle
+         cx="-4.7"
+         cy="6.5"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle633" />
+      <circle
+         cx="-7.6"
+         cy="-2.5"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle635" />
+    </g>
+    <g
+       transform="translate(60,40)"
+       id="g651">
+      <circle
+         cx="0"
+         cy="0"
+         r="6"
+         fill="#FFFF00"
+         opacity="0.8"
+         id="circle639" />
+      <circle
+         cx="0"
+         cy="-8"
+         r="4.5"
+         fill="#FF69B4"
+         opacity="0.6"
+         id="circle641" />
+      <circle
+         cx="7.6"
+         cy="-2.5"
+         r="4.5"
+         fill="#FF69B4"
+         opacity="0.6"
+         id="circle643" />
+      <circle
+         cx="4.7"
+         cy="6.5"
+         r="4.5"
+         fill="#FF69B4"
+         opacity="0.6"
+         id="circle645" />
+      <circle
+         cx="-4.7"
+         cy="6.5"
+         r="4.5"
+         fill="#FF69B4"
+         opacity="0.6"
+         id="circle647" />
+      <circle
+         cx="-7.6"
+         cy="-2.5"
+         r="4.5"
+         fill="#FF69B4"
+         opacity="0.6"
+         id="circle649" />
+    </g>
+    <g
+       transform="translate(-55,50)"
+       id="g665">
+      <circle
+         cx="0"
+         cy="0"
+         r="6"
+         fill="#FFD700"
+         opacity="0.8"
+         id="circle653" />
+      <circle
+         cx="0"
+         cy="-8"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle655" />
+      <circle
+         cx="7.6"
+         cy="-2.5"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle657" />
+      <circle
+         cx="4.7"
+         cy="6.5"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle659" />
+      <circle
+         cx="-4.7"
+         cy="6.5"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle661" />
+      <circle
+         cx="-7.6"
+         cy="-2.5"
+         r="4.5"
+         fill="#FF1493"
+         opacity="0.6"
+         id="circle663" />
+    </g>
+  </g>
+  <!-- Shell spiral line -->
+  <path
+     d="m 241.00951,230.75081 c 0,-59.01365 62.21687,-95.89717 108.87953,-59.01365 46.66265,36.88353 23.33132,118.0273 -23.33133,132.78071 -46.66265,14.75341 -108.87952,-14.75341 -111.99037,-66.39035 -3.11084,-51.63695 41.99639,-88.52048 80.88193,-76.71775 38.88555,11.80273 38.88555,61.96433 15.55422,79.66843 -23.33132,17.70409 -54.43976,8.85205 -57.5506,-10.32739"
+     fill="none"
+     stroke="#ffff00"
+     stroke-width="4.54456"
+     opacity="0.5"
+     stroke-linecap="round"
+     id="path669" />
+  <!-- Head -->
+  <ellipse
+     cx="95"
+     cy="305"
+     rx="55"
+     ry="38"
+     fill="#FFD700"
+     stroke="#FF1493"
+     stroke-width="2"
+     id="ellipse671" />
+  <!-- Cheek flowers -->
+  <g
+     transform="translate(65,305)"
+     opacity="0.6"
+     id="g685">
+    <circle
+       cx="0"
+       cy="0"
+       r="4"
+       fill="#FF1493"
+       id="circle673" />
+    <circle
+       cx="0"
+       cy="-5"
+       r="3"
+       fill="#FF69B4"
+       id="circle675" />
+    <circle
+       cx="4.7"
+       cy="-1.5"
+       r="3"
+       fill="#FF69B4"
+       id="circle677" />
+    <circle
+       cx="3"
+       cy="4"
+       r="3"
+       fill="#FF69B4"
+       id="circle679" />
+    <circle
+       cx="-3"
+       cy="4"
+       r="3"
+       fill="#FF69B4"
+       id="circle681" />
+    <circle
+       cx="-4.7"
+       cy="-1.5"
+       r="3"
+       fill="#FF69B4"
+       id="circle683" />
+  </g>
+  <!-- Eye stalks -->
+  <path
+     d="M82 285 Q72 245 62 210"
+     fill="none"
+     stroke="#FFD700"
+     stroke-width="6"
+     stroke-linecap="round"
+     id="path687" />
+  <path
+     d="M115 280 Q125 240 135 205"
+     fill="none"
+     stroke="#FFD700"
+     stroke-width="6"
+     stroke-linecap="round"
+     id="path689" />
+  <!-- Eyes -->
+  <circle
+     cx="62"
+     cy="205"
+     r="15"
+     fill="white"
+     stroke="#FF1493"
+     stroke-width="2"
+     id="circle691" />
+  <circle
+     cx="135"
+     cy="200"
+     r="15"
+     fill="white"
+     stroke="#FF1493"
+     stroke-width="2"
+     id="circle693" />
+  <!-- Iris -->
+  <circle
+     cx="64"
+     cy="203"
+     r="9"
+     fill="#FF69B4"
+     id="circle695" />
+  <circle
+     cx="137"
+     cy="198"
+     r="9"
+     fill="#FF69B4"
+     id="circle697" />
+  <!-- Pupils -->
+  <circle
+     cx="66"
+     cy="201"
+     r="5"
+     fill="#FF1493"
+     id="circle699" />
+  <circle
+     cx="139"
+     cy="196"
+     r="5"
+     fill="#FF1493"
+     id="circle701" />
+  <!-- Eye sparkle -->
+  <circle
+     cx="68"
+     cy="198"
+     r="2.5"
+     fill="white"
+     id="circle703" />
+  <circle
+     cx="141"
+     cy="193"
+     r="2.5"
+     fill="white"
+     id="circle705" />
+  <!-- Eyelashes -->
+  <line
+     x1="52"
+     y1="193"
+     x2="48"
+     y2="186"
+     stroke="#FF1493"
+     stroke-width="1.5"
+     stroke-linecap="round"
+     id="line707" />
+  <line
+     x1="57"
+     y1="191"
+     x2="55"
+     y2="183"
+     stroke="#FF1493"
+     stroke-width="1.5"
+     stroke-linecap="round"
+     id="line709" />
+  <line
+     x1="130"
+     y1="186"
+     x2="128"
+     y2="178"
+     stroke="#FF1493"
+     stroke-width="1.5"
+     stroke-linecap="round"
+     id="line711" />
+  <line
+     x1="135"
+     y1="185"
+     x2="135"
+     y2="177"
+     stroke="#FF1493"
+     stroke-width="1.5"
+     stroke-linecap="round"
+     id="line713" />
+  <!-- Happy mouth -->
+  <path
+     d="M82 315 Q95 330 110 315"
+     fill="none"
+     stroke="#FF1493"
+     stroke-width="2.5"
+     stroke-linecap="round"
+     id="path715" />
+  <!-- Peace sign on shell -->
+  <g
+     transform="translate(285,215)"
+     opacity="0.4"
+     id="g725">
+    <circle
+       cx="0"
+       cy="0"
+       r="35"
+       fill="none"
+       stroke="#FFFF00"
+       stroke-width="2"
+       id="circle717" />
+    <line
+       x1="0"
+       y1="-35"
+       x2="0"
+       y2="35"
+       stroke="#FFFF00"
+       stroke-width="2"
+       id="line719" />
+    <line
+       x1="0"
+       y1="0"
+       x2="-22"
+       y2="22"
+       stroke="#FFFF00"
+       stroke-width="2"
+       id="line721" />
+    <line
+       x1="0"
+       y1="0"
+       x2="22"
+       y2="22"
+       stroke="#FFFF00"
+       stroke-width="2"
+       id="line723" />
+  </g>
+</svg>

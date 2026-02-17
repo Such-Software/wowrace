@@ -1,0 +1,15 @@
+<header>
+    <nav>
+        <a href="/" class="logo">WowRace</a>
+        <div class="nav-links">
+            <a href="/play">Play</a>
+            <a href="/results">Results</a>
+        </div>
+        <div class="status-bar">
+            <span class="status-item">Block: <strong><%= currentBlock %></strong></span>
+            <span class="status-item">Race: <strong>#<%= raceNumber %></strong></span>
+            <span class="status-item phase-<%= phase %>"><%= phase.toUpperCase() %></span>
+            <span class="status-item"><%= blocksRemaining %> blocks left</span>
+        </div>
+    </nav>
+</header>

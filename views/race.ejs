@@ -1,0 +1,65 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="race-page">
+    <h2>Race #<%= race.race_number %>
+        <span class="phase-badge phase-<%= race.status %>"><%= race.status.toUpperCase() %></span>
+    </h2>
+
+    <div class="play-layout">
+        <div class="race-area">
+            <%- include('partials/raceTrack') %>
+
+            <% if (race.status === 'finished') { %>
+            <div class="race-result">
+                <h3>Winner: Snail <%= race.winner_snail.toUpperCase() %></h3>
+                <p>Winning block: <%= race.winning_block %></p>
+            </div>
+            <% } %>
+
+            <% if (blocks.length > 0) { %>
+            <div class="block-log">
+                <h4>Race Blocks</h4>
+                <table class="block-table">
+                    <tr><th>#</th><th>Hash char</th><th>Block</th></tr>
+                    <% blocks.forEach(function(b) { %>
+                    <tr>
+                        <td><%= b.block_sequence + 1 %></td>
+                        <td class="hash-char"><%= b.hash_last_char.toUpperCase() %></td>
+                        <td><%= b.block_height %></td>
+                    </tr>
+                    <% }); %>
+                </table>
+            </div>
+            <% } %>
+        </div>
+
+        <div class="sidebar">
+            <div class="race-bets">
+                <h4>Bets</h4>
+                <% for (let i = 0; i < 16; i++) { %>
+                <%
+                    const s = hexChars[i];
+                    const bet = bets.find(b => b.snail === s);
+                    const color = snailColors[i];
+                %>
+                <div class="bet-row" style="border-left: 3px solid <%= color %>">
+                    <strong><%= s.toUpperCase() %></strong>
+                    &mdash;
+                    <% if (bet && bet.is_house) { %>
+                    <span class="house-bet">House</span>
+                    <% } else if (bet) { %>
+                    <span class="user-bet">Player</span>
+                    <% } else { %>
+                    <span class="open-bet">Open</span>
+                    <% } %>
+                    &mdash; ring <%= positions[s] || 0 %>
+                </div>
+                <% } %>
+            </div>
+            <p><a href="/play">&larr; Back to current race</a></p>
+        </div>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

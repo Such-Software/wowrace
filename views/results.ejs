@@ -1,0 +1,49 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="results-page">
+    <h2>Race Results</h2>
+
+    <% if (races.length === 0) { %>
+    <p class="no-results">No completed races yet. <a href="/play">Join the action!</a></p>
+    <% } else { %>
+    <table class="results-table">
+        <thead>
+            <tr>
+                <th>Race</th>
+                <th>Winner</th>
+                <th>Winning Block</th>
+                <th>Finished</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <% races.forEach(function(r) { %>
+            <tr>
+                <td>#<%= r.race_number %></td>
+                <td>
+                    <span class="winner-chip" style="color: <%= snailColors[parseInt(r.winner_snail, 16)] %>">
+                        <%= r.winner_snail.toUpperCase() %>
+                    </span>
+                </td>
+                <td><%= r.winning_block %></td>
+                <td><%= r.finished_at ? new Date(r.finished_at).toLocaleString() : '-' %></td>
+                <td><a href="/race/<%= r.race_number %>">View</a></td>
+            </tr>
+            <% }); %>
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        <% if (page > 1) { %>
+        <a href="/results?page=<%= page - 1 %>">&larr; Prev</a>
+        <% } %>
+        <span>Page <%= page %> of <%= totalPages %></span>
+        <% if (page < totalPages) { %>
+        <a href="/results?page=<%= page + 1 %>">Next &rarr;</a>
+        <% } %>
+    </div>
+    <% } %>
+</main>
+
+<%- include('partials/footer') %>

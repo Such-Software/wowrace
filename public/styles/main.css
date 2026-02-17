@@ -1,0 +1,1193 @@
+/* === WowRace Stylesheet === */
+
+:root {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #111;
+    --bg-card: #141414;
+    --text-primary: #d0d0d0;
+    --text-muted: #666;
+    --text-accent: #FFD700;
+    --green: #3a3;
+    --green-dim: #1a3a1a;
+    --green-bright: #5f5;
+    --red: #c44;
+    --border: #222;
+    --btn-bg: #1a3a1a;
+    --btn-hover: #2a5a2a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Courier New', 'Lucida Console', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--green-bright);
+    text-decoration: underline;
+}
+
+/* === HEADER / NAV === */
+
+header {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text-accent);
+    letter-spacing: 2px;
+}
+
+.logo:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 16px;
+}
+
+.status-bar {
+    margin-left: auto;
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.status-item {
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+}
+
+.phase-betting {
+    color: var(--green-bright);
+    border-color: var(--green-dim);
+}
+
+.phase-racing {
+    color: var(--text-accent);
+    border-color: #4a3a00;
+}
+
+.phase-finished {
+    color: var(--text-muted);
+}
+
+/* === MAIN CONTENT === */
+
+main {
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    width: 100%;
+}
+
+h2 {
+    color: var(--text-accent);
+    margin-bottom: 16px;
+    font-size: 22px;
+}
+
+h3 {
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+h4 {
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* === ALERTS === */
+
+.alert {
+    padding: 10px 16px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.alert-error {
+    background: #2a0a0a;
+    border: 1px solid var(--red);
+    color: #f88;
+}
+
+.alert-success {
+    background: #0a2a0a;
+    border: 1px solid var(--green);
+    color: var(--green-bright);
+}
+
+/* === PLAY PAGE LAYOUT === */
+
+.play-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 800px) {
+    .play-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.race-area {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.sidebar {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+}
+
+.phase-badge {
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-left: 8px;
+}
+
+.phase-badge.phase-betting {
+    background: #0a2a0a;
+}
+
+.phase-badge.phase-racing {
+    background: #2a2a00;
+}
+
+.phase-badge.phase-finished {
+    background: #1a1a1a;
+}
+
+/* === RACE TRACK === */
+
+.race-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.zoom-label {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.zoom-btn {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.zoom-btn.active {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.zoom-btn:hover {
+    text-decoration: none;
+    border-color: var(--green-bright);
+}
+
+.race-container {
+    overflow: hidden;
+    border: 1px solid #2a3a2a;
+    border-radius: 8px;
+    background: #060606;
+    margin-bottom: 16px;
+    box-shadow: 0 0 20px rgba(50, 180, 50, 0.08), inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.race-track {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* === SVG SNAIL ANIMATIONS === */
+
+@keyframes snail-pulse {
+    0%, 100% { r: 11; }
+    50% { r: 12; }
+}
+
+.snail-winner circle:first-child {
+    animation: snail-pulse 1s ease-in-out infinite;
+}
+
+.snail-mine circle:first-child {
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+/* === BLOCK LOG === */
+
+.block-log {
+    margin-top: 16px;
+}
+
+.block-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.block-table th,
+.block-table td {
+    padding: 4px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.block-table th {
+    color: var(--text-muted);
+    font-weight: normal;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.hash-char {
+    color: var(--text-accent);
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* === RACE RESULT === */
+
+.race-result {
+    background: var(--bg-card);
+    border: 2px solid var(--text-accent);
+    border-radius: 6px;
+    padding: 16px;
+    margin-top: 16px;
+    text-align: center;
+}
+
+.race-result h3 {
+    color: var(--text-accent);
+    font-size: 20px;
+}
+
+/* === BETTING FORM === */
+
+.betting-section {
+    margin-bottom: 20px;
+}
+
+.bet-info {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.snail-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.snail-option {
+    cursor: pointer;
+}
+
+.snail-option input[type="checkbox"] {
+    display: none;
+}
+
+.snail-chip {
+    display: block;
+    text-align: center;
+    padding: 8px 4px;
+    border: 2px solid;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    background: var(--bg-primary);
+    transition: background 0.15s;
+}
+
+.snail-chip small {
+    display: block;
+    font-size: 9px;
+    font-weight: normal;
+    color: var(--text-muted);
+}
+
+.snail-chip:hover {
+    box-shadow: 0 0 10px currentColor;
+    transform: scale(1.05);
+}
+
+.snail-option input:checked + .snail-chip {
+    background: var(--btn-bg);
+    box-shadow: 0 0 12px rgba(90, 255, 90, 0.4), 0 0 4px rgba(90, 255, 90, 0.2);
+}
+
+.snail-option.taken {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.snail-option.mine .snail-chip {
+    background: #1a2a1a;
+    box-shadow: 0 0 6px rgba(90, 255, 90, 0.15);
+}
+
+.btn-bet {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: var(--btn-bg);
+    color: var(--green-bright);
+    border: 1px solid var(--green);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.btn-bet:hover {
+    background: var(--btn-hover);
+}
+
+.betting-closed {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+}
+
+.betting-closed strong {
+    color: var(--text-accent);
+}
+
+.race-leader {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.leader-chip {
+    display: inline-block;
+    font-weight: bold;
+    font-size: 20px;
+    padding: 4px 10px;
+    border: 2px solid;
+    border-radius: 6px;
+    background: var(--bg-primary);
+    box-shadow: 0 0 8px currentColor;
+}
+
+.leader-text {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* === ADDRESS FORM === */
+
+.address-notice,
+.address-set {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.address-form {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.address-form.inline {
+    margin-top: 8px;
+}
+
+.address-input {
+    flex: 1;
+    padding: 6px 8px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.address-input.small {
+    font-size: 10px;
+}
+
+.btn-address {
+    padding: 6px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.btn-address:hover {
+    border-color: var(--green);
+}
+
+.address-set code {
+    color: var(--green);
+    font-size: 11px;
+}
+
+.session-hint {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-style: italic;
+}
+
+/* === MY BETS === */
+
+.my-bets {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.my-bet-item {
+    padding: 4px 8px;
+    margin-bottom: 4px;
+    font-size: 13px;
+}
+
+/* === PAYMENT PAGE === */
+
+.pay-page {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.payment-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin-top: 16px;
+}
+
+.payment-info {
+    margin-bottom: 20px;
+}
+
+.snail-badge {
+    font-weight: bold;
+    font-size: 18px;
+    margin: 0 4px;
+}
+
+.payment-amount {
+    font-size: 18px;
+    color: var(--text-accent);
+    margin-top: 8px;
+}
+
+.qr-section {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.qr-code {
+    width: 220px;
+    height: 220px;
+    border: 4px solid #fff;
+    border-radius: 8px;
+}
+
+.address-section {
+    margin: 16px 0;
+}
+
+.address-section label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.address-display {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px;
+    word-break: break-all;
+}
+
+.payment-address {
+    font-size: 11px;
+    color: var(--green);
+    user-select: all;
+}
+
+.payment-status {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.status-waiting {
+    font-size: 16px;
+    color: var(--text-accent);
+    margin-bottom: 8px;
+}
+
+.spinner {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--text-accent);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.status-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+/* === RESULTS PAGE === */
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.results-table th,
+.results-table td {
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.results-table th {
+    color: var(--text-muted);
+    font-weight: normal;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.winner-chip {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* === RACE BETS SIDEBAR === */
+
+.bet-row {
+    padding: 3px 8px;
+    margin-bottom: 3px;
+    font-size: 12px;
+}
+
+.house-bet { color: var(--text-muted); }
+.user-bet { color: var(--green); }
+.open-bet { color: var(--text-accent); }
+
+/* === ADMIN === */
+
+.admin-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+}
+
+.admin-card h4 {
+    margin-bottom: 6px;
+}
+
+.admin-big-num {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--text-accent);
+}
+
+.admin-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.admin-table th {
+    color: var(--text-muted);
+    font-weight: normal;
+    text-transform: uppercase;
+    font-size: 10px;
+}
+
+.payout-status {
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.payout-completed { background: #0a2a0a; color: var(--green-bright); }
+.payout-pending { background: #2a2a00; color: var(--text-accent); }
+.payout-processing { background: #1a1a3a; color: #88f; }
+.payout-failed { background: #2a0a0a; color: #f88; }
+
+/* === FOOTER === */
+
+footer {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: auto;
+}
+
+.footer-links {
+    margin-top: 8px;
+}
+
+.footer-links a {
+    margin: 0 8px;
+}
+
+.refresh-link {
+    color: var(--text-muted);
+    text-decoration: underline;
+}
+
+/* === LANDING PAGE === */
+
+.landing-page {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px 0 30px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    color: var(--text-accent);
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.hero .tagline {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.hero-status {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 14px 40px;
+    background: var(--btn-bg);
+    color: var(--green-bright);
+    border: 2px solid var(--green);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.cta-button:hover {
+    background: var(--btn-hover);
+    text-decoration: none;
+    color: #fff;
+}
+
+.info-section {
+    margin-bottom: 30px;
+    padding: 0 10px;
+}
+
+.info-section h2 {
+    font-size: 18px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+}
+
+.info-section p,
+.info-section li {
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.info-section ul,
+.info-section ol {
+    padding-left: 24px;
+}
+
+.movement-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.movement-table th,
+.movement-table td {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.movement-table th {
+    background: var(--bg-secondary);
+    color: var(--text-muted);
+    font-weight: normal;
+}
+
+.movement-table .positive { color: var(--green-bright); }
+.movement-table .neutral { color: var(--text-muted); }
+.movement-table .negative { color: var(--red); }
+
+/* Hex wheel diagram */
+.hex-wheel {
+    text-align: center;
+    margin: 16px 0;
+}
+
+.hero-snails {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+}
+
+.hero-snail {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    color: #fff;
+    text-shadow: 0 0 2px #000;
+}
+
+/* Snail hero animation (CSS only) */
+@keyframes hero-race {
+    0% { transform: translateX(-20px); }
+    50% { transform: translateX(20px); }
+    100% { transform: translateX(-20px); }
+}
+
+.hero-snails .hero-snail:nth-child(odd) {
+    animation: hero-race 4s ease-in-out infinite;
+}
+
+.hero-snails .hero-snail:nth-child(even) {
+    animation: hero-race 4s ease-in-out infinite reverse;
+}
+
+/* === DECORATIVE IMAGES === */
+
+.deco-snail {
+    position: fixed;
+    z-index: 0;
+    opacity: 0.4;
+    pointer-events: auto;
+    transition: opacity 0.4s, transform 0.4s;
+}
+
+.deco-snail:hover {
+    opacity: 0.85;
+    transform: scale(1.15);
+}
+
+.deco-top-right {
+    top: 80px;
+    right: 10px;
+    animation: deco-float-right 6s ease-in-out infinite;
+}
+
+.deco-top-right img {
+    width: 120px;
+}
+
+.deco-bottom-left {
+    bottom: 40px;
+    left: 10px;
+    animation: deco-bob 5s ease-in-out infinite;
+}
+
+.deco-bottom-left img {
+    width: 100px;
+}
+
+.deco-bottom-right {
+    position: fixed;
+    bottom: 40px;
+    right: 10px;
+    z-index: 0;
+    opacity: 0.35;
+    pointer-events: auto;
+    transition: opacity 0.4s, transform 0.4s;
+    animation: deco-wander 7s ease-in-out infinite;
+}
+
+.deco-bottom-right img {
+    width: 90px;
+}
+
+.deco-bottom-right:hover {
+    opacity: 0.85;
+    transform: scale(1.2);
+}
+
+@keyframes deco-float-right {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-8px) rotate(2deg); }
+    50% { transform: translateY(4px) rotate(-1deg); }
+    75% { transform: translateY(-4px) rotate(1deg); }
+}
+
+@keyframes deco-bob {
+    0%, 100% { transform: translateY(0) scale(1); }
+    30% { transform: translateY(-6px) scale(1.03); }
+    70% { transform: translateY(3px) scale(0.98); }
+}
+
+@keyframes deco-wander {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-5px, -3px) rotate(-2deg); }
+    50% { transform: translate(4px, 5px) rotate(1deg); }
+    80% { transform: translate(-3px, 2px) rotate(-1deg); }
+}
+
+.sidebar-deco {
+    text-align: center;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+.sidebar-deco:hover {
+    opacity: 0.9;
+}
+
+.sidebar-deco img {
+    width: 130px;
+}
+
+.deco-img-sidebar {
+    animation: deco-sidebar-wiggle 4s ease-in-out infinite;
+}
+
+@keyframes deco-sidebar-wiggle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(2deg) scale(1.02); }
+    75% { transform: rotate(-2deg) scale(0.98); }
+}
+
+/* Hypnotoad */
+.hypnotoad-section {
+    margin: 20px 0;
+}
+
+.hypnotoad {
+    border-radius: 50%;
+    animation: hypno-pulse 2s ease-in-out infinite;
+    transition: transform 0.3s;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.hypnotoad:hover {
+    animation: hypno-spin 0.6s ease-in-out;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+}
+
+@keyframes hypno-pulse {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.05); filter: brightness(1.2); }
+}
+
+@keyframes hypno-spin {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.15) rotate(180deg); }
+    100% { transform: scale(1) rotate(360deg); }
+}
+
+.hypnotoad-text {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-top: 6px;
+    text-transform: uppercase;
+    animation: hypno-text-glow 3s ease-in-out infinite;
+}
+
+@keyframes hypno-text-glow {
+    0%, 100% { color: var(--text-muted); text-shadow: none; }
+    50% { color: var(--text-accent); text-shadow: 0 0 8px rgba(255, 215, 0, 0.5); }
+}
+
+/* Section divider snails */
+.section-divider {
+    text-align: center;
+    margin: 12px 0;
+    opacity: 0.45;
+    overflow: visible;
+    height: 60px;
+    transition: opacity 0.3s;
+}
+
+.section-divider:hover {
+    opacity: 0.8;
+}
+
+.divider-snail {
+    width: 90px;
+    height: auto;
+    transition: transform 0.4s;
+}
+
+.divider-snail:hover {
+    transform: scale(1.2) !important;
+}
+
+.divider-snail-right {
+    margin-left: auto;
+    margin-right: 20px;
+    float: right;
+    transform: scaleX(-1);
+    animation: divider-crawl-right 8s ease-in-out infinite;
+}
+
+.divider-snail-left {
+    margin-left: 20px;
+    float: left;
+    animation: divider-crawl-left 7s ease-in-out infinite;
+}
+
+@keyframes divider-crawl-right {
+    0%, 100% { margin-right: 20px; }
+    50% { margin-right: 60px; }
+}
+
+@keyframes divider-crawl-left {
+    0%, 100% { margin-left: 20px; }
+    50% { margin-left: 60px; }
+}
+
+/* === SNAIL RUNNER (hover race animation) === */
+
+/* Fire trail pseudo-elements (hidden by default) */
+.deco-bottom-right::before,
+.deco-bottom-right::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    pointer-events: none;
+    opacity: 0;
+}
+
+/* Wide fire glow trail */
+.deco-bottom-right::before {
+    left: 55px;
+    transform: translateY(-50%);
+    width: 250px;
+    height: 22px;
+    background: linear-gradient(to right,
+        var(--runner-color, #ff6600),
+        #ff3300 25%,
+        #aa0000 55%,
+        transparent);
+    border-radius: 12px;
+    filter: blur(10px);
+    box-shadow:
+        40px -8px 8px 3px rgba(255, 120, 0, 0.25),
+        85px 7px 6px 2px rgba(255, 60, 0, 0.2),
+        130px -5px 10px 4px rgba(255, 80, 0, 0.15),
+        175px 9px 5px 2px rgba(200, 40, 0, 0.1);
+}
+
+/* Hot center trail */
+.deco-bottom-right::after {
+    left: 50px;
+    transform: translateY(-50%);
+    width: 180px;
+    height: 4px;
+    background: linear-gradient(to right,
+        #ffffdd 0%,
+        var(--runner-color, #ffaa00) 12%,
+        #ff4400 40%,
+        transparent);
+    border-radius: 3px;
+    filter: blur(2px);
+}
+
+/* Snail glow on image */
+.play-page:has(.snail-option:hover) .deco-bottom-right img {
+    filter: drop-shadow(0 0 12px var(--runner-color, #ff6600))
+           drop-shadow(0 0 4px var(--runner-color, #ff6600));
+}
+
+/* Activate race animation */
+.play-page:has(.snail-option:hover) .deco-bottom-right {
+    opacity: 1;
+    z-index: 100;
+    animation: snail-race-left 3s linear infinite;
+}
+
+/* Fire trail animations */
+.play-page:has(.snail-option:hover) .deco-bottom-right::before {
+    opacity: 0.6;
+    animation: fire-glow 0.3s ease-in-out infinite alternate;
+}
+
+.play-page:has(.snail-option:hover) .deco-bottom-right::after {
+    opacity: 0.85;
+    animation: fire-core 0.2s ease-in-out infinite alternate;
+}
+
+@keyframes snail-race-left {
+    0% { transform: translateX(60px); opacity: 0; }
+    5% { transform: translateX(0); opacity: 1; }
+    10% { transform: translateX(0) scale(1.2); }
+    15% { transform: translateX(0) scale(1); }
+    92% { transform: translateX(calc(-100vw - 80px)); opacity: 1; }
+    100% { transform: translateX(calc(-100vw - 120px)); opacity: 0; }
+}
+
+@keyframes fire-glow {
+    from { opacity: 0.4; height: 16px; }
+    to { opacity: 0.7; height: 28px; }
+}
+
+@keyframes fire-core {
+    from { opacity: 0.6; height: 3px; }
+    to { opacity: 1; height: 7px; }
+}
+
+@media (max-width: 800px) {
+    .deco-snail,
+    .deco-bottom-right {
+        display: none;
+    }
+    .divider-snail {
+        width: 50px;
+    }
+}

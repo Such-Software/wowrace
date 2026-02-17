@@ -1,0 +1,7 @@
+<%
+    // Dispatcher: picks snail variety based on snailIndex
+    // 0-3: classic, 4-7: bigeye, 8-11: skinny, 12-15: slimy
+    const varieties = ['snail_classic', 'snail_bigeye', 'snail_skinny', 'snail_slimy'];
+    const variety = varieties[Math.floor(snailIndex / 4)];
+%>
+<%- include(variety, { sx, sy, snailChar, color, isWinner, isUserBet, ring, palette, snailIndex, snailSize }) %>
