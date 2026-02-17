@@ -7,11 +7,105 @@
     const snailSize = 90;
 %>
 
+<style>
+    /* Animation toggle switch */
+    .sr-only { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0; }
+    .ctrl-divider { color:#333; margin:0 8px; }
+    .anim-label { display:inline-flex; align-items:center; gap:5px; cursor:pointer; user-select:none; }
+    .anim-text { font-size:11px; color:#555; letter-spacing:0.5px; }
+    .anim-switch {
+        position:relative; display:inline-block;
+        width:30px; height:15px;
+        background:#1a1a1a; border-radius:8px;
+        border:1px solid #333; transition:background 0.2s;
+    }
+    .anim-switch::after {
+        content:''; position:absolute;
+        top:2px; left:2px;
+        width:11px; height:11px;
+        background:#555; border-radius:50%;
+        transition:transform 0.2s, background 0.2s;
+    }
+    #anim-toggle:checked ~ .race-controls .anim-text { color:#5f5; }
+    #anim-toggle:checked ~ .race-controls .anim-switch { background:#1a3a1a; border-color:#2a5a2a; }
+    #anim-toggle:checked ~ .race-controls .anim-switch::after { transform:translateX(13px); background:#5f5; }
+
+    /* === Keyframes === user opted in, full SVG repaint is acceptable */
+
+    /* All snails */
+    @keyframes snailBreathe { 0%,100%{opacity:.92} 50%{opacity:1} }
+    @keyframes bodyBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(1.5px)} }
+    @keyframes tentSwayL { 0%,100%{transform:translateX(0)} 50%{transform:translateX(-1.5px)} }
+    @keyframes tentSwayR { 0%,100%{transform:translateX(0)} 50%{transform:translateX(1.5px)} }
+    @keyframes oozePulse { 0%,100%{opacity:.85} 50%{opacity:1} }
+    @keyframes shellBreathe { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-1px)} }
+
+    /* Bigeye — blink + pupil wander */
+    @keyframes eyeBlink {
+        0%,44%,48%,100% { transform:scaleY(1); }
+        46% { transform:scaleY(0.08); }
+    }
+    @keyframes pupilLook {
+        0%,100% { transform:translate(0,0); }
+        25% { transform:translate(1.5px,0.5px); }
+        50% { transform:translate(-1px,-0.5px); }
+        75% { transform:translate(0.5px,-1px); }
+    }
+
+    /* Slimy — drips, bubbles, sheen */
+    @keyframes drip {
+        0%,55% { opacity:0; transform:translateY(0); }
+        65% { opacity:0.4; transform:translateY(2px); }
+        100% { opacity:0; transform:translateY(18px); }
+    }
+    @keyframes bubbleRise {
+        0%,45% { opacity:0; transform:translateY(0) scale(1); }
+        55% { opacity:0.5; transform:translateY(-2px) scale(1); }
+        100% { opacity:0; transform:translateY(-14px) scale(0.4); }
+    }
+    @keyframes sheenShimmer { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+    /* === Toggle-activated rules === */
+
+    /* All 16 snails */
+    #anim-toggle:checked ~ .race-container .snail-svg { animation:snailBreathe 3s ease-in-out infinite; }
+    #anim-toggle:checked ~ .race-container .body-group { animation:bodyBob 4s ease-in-out infinite; }
+    #anim-toggle:checked ~ .race-container .tent-upper-l,
+    #anim-toggle:checked ~ .race-container .tent-lower-l { animation:tentSwayL 3s ease-in-out infinite; }
+    #anim-toggle:checked ~ .race-container .tent-upper-r,
+    #anim-toggle:checked ~ .race-container .tent-lower-r { animation:tentSwayR 3s ease-in-out infinite; }
+    #anim-toggle:checked ~ .race-container .ooze-trail,
+    #anim-toggle:checked ~ .race-container .ooze-trail2,
+    #anim-toggle:checked ~ .race-container .ooze-main { animation:oozePulse 3.5s ease-in-out infinite; }
+    #anim-toggle:checked ~ .race-container .shell-group { animation:shellBreathe 5s ease-in-out infinite; }
+
+    /* Bigeye (snails 4-7) — blinking eyes + wandering pupils */
+    #anim-toggle:checked ~ .race-container .blink-l { animation:eyeBlink 5s ease-in-out infinite; transform-origin:70px 25px; }
+    #anim-toggle:checked ~ .race-container .blink-r { animation:eyeBlink 5s ease-in-out infinite; transform-origin:130px 23px; }
+    #anim-toggle:checked ~ .race-container .pupil-l,
+    #anim-toggle:checked ~ .race-container .pupil-r { animation:pupilLook 6s ease-in-out infinite; }
+
+    /* Slimy (snails 12-15) — ooze drips, bubbles, sheen */
+    #anim-toggle:checked ~ .race-container .drip1,
+    #anim-toggle:checked ~ .race-container .drip2,
+    #anim-toggle:checked ~ .race-container .drip3 { animation:drip 3.5s ease-in infinite; }
+    #anim-toggle:checked ~ .race-container .bubble1,
+    #anim-toggle:checked ~ .race-container .bubble2,
+    #anim-toggle:checked ~ .race-container .bubble3 { animation:bubbleRise 4s ease-out infinite; }
+    #anim-toggle:checked ~ .race-container .sheen { animation:sheenShimmer 4s ease-in-out infinite; }
+</style>
+
+<input type="checkbox" id="anim-toggle" class="sr-only"/>
 <div class="race-controls">
     <span class="zoom-label">Zoom:</span>
     <a href="?zoom=1" class="zoom-btn<%= zoom === 1 ? ' active' : '' %>">M</a>
     <a href="?zoom=2" class="zoom-btn<%= zoom === 2 ? ' active' : '' %>">L</a>
     <a href="?zoom=3" class="zoom-btn<%= zoom === 3 ? ' active' : '' %>">XL</a>
+    <span class="ctrl-divider">|</span>
+    <label for="anim-toggle" class="anim-label">
+        <span class="anim-text">Animate</span>
+        <span class="anim-switch"></span>
+    </label>
 </div>
 
 <%
@@ -33,52 +127,8 @@
             <feComposite in="SourceGraphic" in2="blur" operator="over"/>
         </filter>
         <style>
-            /*
-             * Shared snail animations — ~88 instances, 5 keyframes, GPU-only properties.
-             * Old approach: 184 unique animations + drop-shadow on all 16 = 65% CPU.
-             * New: shared keyframes reused via class names, staggered by inline animation-delay.
-             * ZERO filters on idle snails. Only transform + opacity = GPU-composited.
-             */
-
-            /* Overall breathing pulse */
-            .snail-svg { animation: snailBreathe 3s ease-in-out infinite; }
-            @keyframes snailBreathe {
-                0%, 100% { opacity: 0.92; }
-                50% { opacity: 1; }
-            }
-
-            /* Body bob — gentle vertical creep */
-            .body-group { animation: bodyBob 4s ease-in-out infinite; }
-            @keyframes bodyBob {
-                0%, 100% { transform: translateY(0); }
-                50% { transform: translateY(1.5px); }
-            }
-
-            /* Tentacle sway — upper tentacles wave gently outward */
-            .tent-upper-l, .tent-lower-l { animation: tentSwayL 3s ease-in-out infinite; }
-            .tent-upper-r, .tent-lower-r { animation: tentSwayR 3s ease-in-out infinite; }
-            @keyframes tentSwayL {
-                0%, 100% { transform: translateX(0); }
-                50% { transform: translateX(-1.5px); }
-            }
-            @keyframes tentSwayR {
-                0%, 100% { transform: translateX(0); }
-                50% { transform: translateX(1.5px); }
-            }
-
-            /* Ooze pulse — subtle opacity throb on slime */
-            .ooze-trail, .ooze-trail2, .ooze-main { animation: oozePulse 3.5s ease-in-out infinite; }
-            @keyframes oozePulse {
-                0%, 100% { opacity: 0.85; }
-                50% { opacity: 1; }
-            }
-
-            /* Shell breathe — very subtle vertical shift */
-            .shell-group { animation: shellBreathe 5s ease-in-out infinite; }
-            @keyframes shellBreathe {
-                0%, 100% { transform: translateY(0); }
-                50% { transform: translateY(-1px); }
-            }
+            /* Animations are controlled by the #anim-toggle checkbox via document CSS.
+             * Static styles only in here — filters + hover effects. */
 
             /* Only apply expensive filters to the 1-2 special snails, not all 16 */
             .snail-winner-svg { filter: drop-shadow(0 0 12px gold) drop-shadow(0 0 4px gold); }
@@ -228,3 +278,10 @@
     <% } %>
 </svg>
 </div>
+<script>
+try {
+    var c = document.getElementById('anim-toggle');
+    if (localStorage.getItem('wa') === '1') c.checked = true;
+    c.onchange = function() { localStorage.setItem('wa', this.checked ? '1' : '0'); };
+} catch(e) {}
+</script>

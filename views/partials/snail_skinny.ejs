@@ -10,7 +10,7 @@
      width="<%= size %>" height="<%= size %>"
      viewBox="0 0 200 200"
      class="snail-svg v-skinny<%= isWinner ? ' snail-winner-svg' : '' %><%= isUserBet ? ' snail-mine-svg' : '' %>"
-     style="<%= cssVars %>;overflow:visible">
+     style="<%= cssVars %>;overflow:visible;animation-delay:<%= delay %>s">
 
     <g class="ooze-trail" style="animation-delay:<%= delay %>s">
         <path d="M96 170 Q98 178 100 184 Q102 178 104 170" fill="var(--ooze)" opacity="0.25"/>
