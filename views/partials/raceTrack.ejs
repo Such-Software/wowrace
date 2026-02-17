@@ -33,193 +33,56 @@
             <feComposite in="SourceGraphic" in2="blur" operator="over"/>
         </filter>
         <style>
-            /* === CLASSIC variety (snails 0-3) === */
-            .v-classic .body-group { animation: bodyCreep 1.8s ease-in-out infinite; transform-origin: 100px 110px; }
-            .v-classic .tent-upper-l { animation: tentSwayL 2s ease-in-out infinite; transform-origin: 88px 62px; }
-            .v-classic .tent-upper-r { animation: tentSwayR 2s ease-in-out infinite; transform-origin: 112px 62px; }
-            .v-classic .tent-lower-l { animation: tentSwayL 2.2s ease-in-out infinite; transform-origin: 90px 68px; }
-            .v-classic .tent-lower-r { animation: tentSwayR 2.2s ease-in-out infinite; transform-origin: 110px 68px; }
-            .v-classic .shell-group { animation: shellRock 2.5s ease-in-out infinite; transform-origin: 100px 100px; }
-            .v-classic .ooze-trail { animation: oozePulse 2s ease-in-out infinite; transform-origin: 100px 175px; }
-            .v-classic .ooze-trail2 { animation: oozePulse 2s ease-in-out infinite; transform-origin: 100px 185px; }
-            .v-classic .skin-tex { animation: texShimmer 3s ease-in-out infinite; }
+            /*
+             * Shared snail animations — ~88 instances, 5 keyframes, GPU-only properties.
+             * Old approach: 184 unique animations + drop-shadow on all 16 = 65% CPU.
+             * New: shared keyframes reused via class names, staggered by inline animation-delay.
+             * ZERO filters on idle snails. Only transform + opacity = GPU-composited.
+             */
 
-            /* === BIGEYE variety (snails 4-7) === */
-            .v-bigeye .body-group { animation: cuteWiggle 2s ease-in-out infinite; transform-origin: 100px 112px; }
-            .v-bigeye .tent-upper-l { animation: eyeBobL 1.8s ease-in-out infinite; transform-origin: 86px 64px; }
-            .v-bigeye .tent-upper-r { animation: eyeBobR 1.8s ease-in-out infinite; transform-origin: 114px 64px; }
-            .v-bigeye .tent-lower-l { animation: eyeBobL 2.2s ease-in-out infinite; transform-origin: 90px 70px; }
-            .v-bigeye .tent-lower-r { animation: eyeBobR 2.2s ease-in-out infinite; transform-origin: 110px 70px; }
-            .v-bigeye .shell-group { animation: shellBounce 2s ease-in-out infinite; transform-origin: 100px 102px; }
-            .v-bigeye .ooze-trail { animation: oozePulse 2.5s ease-in-out infinite; transform-origin: 100px 175px; }
-            .v-bigeye .skin-tex { animation: texShimmer 3s ease-in-out infinite; }
-            .v-bigeye .eye-l { animation: eyeLook 3.5s ease-in-out infinite; transform-origin: 70px 35px; }
-            .v-bigeye .eye-r { animation: eyeLook 3.5s ease-in-out infinite; transform-origin: 130px 30px; }
-            .v-bigeye .pupil-l { animation: pupilDart 4s ease-in-out infinite; }
-            .v-bigeye .pupil-r { animation: pupilDart 4s ease-in-out infinite; }
-            .v-bigeye .blink-l { animation: blink 4s ease-in-out infinite; transform-origin: 70px 35px; }
-            .v-bigeye .blink-r { animation: blink 4s ease-in-out infinite; transform-origin: 130px 30px; }
-
-            /* === SKINNY variety (snails 8-B) === */
-            .v-skinny .body-group { animation: bodyStretch 1.2s ease-in-out infinite; transform-origin: 100px 110px; }
-            .v-skinny .tent-upper-l { animation: tentFastL 1.4s ease-in-out infinite; transform-origin: 94px 52px; }
-            .v-skinny .tent-upper-r { animation: tentFastR 1.4s ease-in-out infinite; transform-origin: 106px 52px; }
-            .v-skinny .tent-lower-l { animation: tentFastL 1.6s ease-in-out infinite; transform-origin: 95px 58px; }
-            .v-skinny .tent-lower-r { animation: tentFastR 1.6s ease-in-out infinite; transform-origin: 105px 58px; }
-            .v-skinny .shell-group { animation: shellBob 1.8s ease-in-out infinite; transform-origin: 100px 95px; }
-            .v-skinny .ooze-trail { animation: oozeStretch 1.5s ease-in-out infinite; transform-origin: 100px 178px; }
-            .v-skinny .skin-tex { animation: texFlicker 2.5s ease-in-out infinite; }
-
-            /* === SLIMY variety (snails C-F) === */
-            .v-slimy .body-group { animation: slimyPulse 2.2s ease-in-out infinite; transform-origin: 100px 108px; }
-            .v-slimy .tent-upper-l { animation: slimySwayL 2.5s ease-in-out infinite; transform-origin: 86px 60px; }
-            .v-slimy .tent-upper-r { animation: slimySwayR 2.5s ease-in-out infinite; transform-origin: 114px 60px; }
-            .v-slimy .tent-lower-l { animation: slimySwayL 2.8s ease-in-out infinite; transform-origin: 88px 66px; }
-            .v-slimy .tent-lower-r { animation: slimySwayR 2.8s ease-in-out infinite; transform-origin: 112px 66px; }
-            .v-slimy .shell-group { animation: shellWobble 3s ease-in-out infinite; transform-origin: 100px 98px; }
-            .v-slimy .ooze-main { animation: oozeSpread 2.5s ease-in-out infinite; transform-origin: 100px 168px; }
-            .v-slimy .drip1 { animation: dripFall 1.8s ease-in infinite; transform-origin: 85px 162px; }
-            .v-slimy .drip2 { animation: dripFall 1.8s ease-in infinite; transform-origin: 115px 160px; }
-            .v-slimy .drip3 { animation: dripFall 1.8s ease-in infinite; transform-origin: 100px 165px; }
-            .v-slimy .bubble1 { animation: bubblePop 2s ease-out infinite; }
-            .v-slimy .bubble2 { animation: bubblePop 2s ease-out infinite; }
-            .v-slimy .bubble3 { animation: bubblePop 2s ease-out infinite; }
-            .v-slimy .sheen { animation: sheenGlide 3s ease-in-out infinite; }
-            .v-slimy .skin-tex { animation: wetShimmer 2s ease-in-out infinite; }
-
-            /* === CLASSIC keyframes === */
-            @keyframes bodyCreep {
-                0%, 100% { transform: scaleY(1) scaleX(1); }
-                35% { transform: scaleY(1.015) scaleX(0.99); }
-                70% { transform: scaleY(0.985) scaleX(1.01); }
+            /* Overall breathing pulse */
+            .snail-svg { animation: snailBreathe 3s ease-in-out infinite; }
+            @keyframes snailBreathe {
+                0%, 100% { opacity: 0.92; }
+                50% { opacity: 1; }
             }
+
+            /* Body bob — gentle vertical creep */
+            .body-group { animation: bodyBob 4s ease-in-out infinite; }
+            @keyframes bodyBob {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(1.5px); }
+            }
+
+            /* Tentacle sway — upper tentacles wave gently outward */
+            .tent-upper-l, .tent-lower-l { animation: tentSwayL 3s ease-in-out infinite; }
+            .tent-upper-r, .tent-lower-r { animation: tentSwayR 3s ease-in-out infinite; }
             @keyframes tentSwayL {
-                0%, 100% { transform: rotate(0deg); }
-                50% { transform: rotate(-4deg); }
+                0%, 100% { transform: translateX(0); }
+                50% { transform: translateX(-1.5px); }
             }
             @keyframes tentSwayR {
-                0%, 100% { transform: rotate(0deg); }
-                50% { transform: rotate(4deg); }
+                0%, 100% { transform: translateX(0); }
+                50% { transform: translateX(1.5px); }
             }
-            @keyframes shellRock {
-                0%, 100% { transform: rotate(0deg) translateY(0); }
-                50% { transform: rotate(0.6deg) translateY(-0.5px); }
-            }
+
+            /* Ooze pulse — subtle opacity throb on slime */
+            .ooze-trail, .ooze-trail2, .ooze-main { animation: oozePulse 3.5s ease-in-out infinite; }
             @keyframes oozePulse {
-                0%, 100% { opacity: 0.3; transform: scaleX(1); }
-                50% { opacity: 0.18; transform: scaleX(1.08); }
-            }
-            @keyframes texShimmer {
-                0%, 100% { opacity: 0.35; }
-                50% { opacity: 0.5; }
+                0%, 100% { opacity: 0.85; }
+                50% { opacity: 1; }
             }
 
-            /* === BIGEYE keyframes === */
-            @keyframes cuteWiggle {
-                0%, 100% { transform: scaleY(1) scaleX(1); }
-                30% { transform: scaleY(1.012) scaleX(0.992); }
-                65% { transform: scaleY(0.99) scaleX(1.008); }
-            }
-            @keyframes eyeBobL {
-                0%, 100% { transform: rotate(0deg) translateY(0); }
-                40% { transform: rotate(-5deg) translateY(-2px); }
-                70% { transform: rotate(2deg) translateY(1px); }
-            }
-            @keyframes eyeBobR {
-                0%, 100% { transform: rotate(0deg) translateY(0); }
-                40% { transform: rotate(5deg) translateY(-2px); }
-                70% { transform: rotate(-2deg) translateY(1px); }
-            }
-            @keyframes shellBounce {
-                0%, 100% { transform: translateY(0) scale(1); }
-                50% { transform: translateY(-1px) scale(1.01); }
-            }
-            @keyframes eyeLook {
-                0%, 100% { transform: scale(1); }
-                50% { transform: scale(1.04); }
-            }
-            @keyframes pupilDart {
-                0%, 30%, 100% { transform: translate(0, 0); }
-                35%, 60% { transform: translate(1.5px, -1px); }
-                65%, 95% { transform: translate(-1px, 0.5px); }
-            }
-            @keyframes blink {
-                0%, 42%, 48%, 100% { transform: scaleY(1); }
-                45% { transform: scaleY(0.08); }
+            /* Shell breathe — very subtle vertical shift */
+            .shell-group { animation: shellBreathe 5s ease-in-out infinite; }
+            @keyframes shellBreathe {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-1px); }
             }
 
-            /* === SKINNY keyframes === */
-            @keyframes bodyStretch {
-                0%, 100% { transform: scaleY(1) scaleX(1); }
-                30% { transform: scaleY(1.025) scaleX(0.975); }
-                65% { transform: scaleY(0.98) scaleX(1.015); }
-            }
-            @keyframes tentFastL {
-                0%, 100% { transform: rotate(0deg); }
-                50% { transform: rotate(-6deg); }
-            }
-            @keyframes tentFastR {
-                0%, 100% { transform: rotate(0deg); }
-                50% { transform: rotate(6deg); }
-            }
-            @keyframes shellBob {
-                0%, 100% { transform: translateY(0) rotate(0deg); }
-                50% { transform: translateY(-1px) rotate(0.8deg); }
-            }
-            @keyframes oozeStretch {
-                0%, 100% { opacity: 0.25; transform: scaleY(1) scaleX(1); }
-                50% { opacity: 0.15; transform: scaleY(1.15) scaleX(0.9); }
-            }
-            @keyframes texFlicker {
-                0%, 100% { opacity: 0.3; }
-                50% { opacity: 0.5; }
-            }
-
-            /* === SLIMY keyframes === */
-            @keyframes slimyPulse {
-                0%, 100% { transform: scaleY(1) scaleX(1); }
-                40% { transform: scaleY(1.02) scaleX(0.985); }
-                75% { transform: scaleY(0.985) scaleX(1.015); }
-            }
-            @keyframes slimySwayL {
-                0%, 100% { transform: rotate(0deg); }
-                50% { transform: rotate(-3deg); }
-            }
-            @keyframes slimySwayR {
-                0%, 100% { transform: rotate(0deg); }
-                50% { transform: rotate(3deg); }
-            }
-            @keyframes shellWobble {
-                0%, 100% { transform: rotate(0deg); }
-                30% { transform: rotate(0.5deg); }
-                70% { transform: rotate(-0.4deg); }
-            }
-            @keyframes oozeSpread {
-                0%, 100% { transform: scaleX(1) scaleY(1); opacity: 1; }
-                50% { transform: scaleX(1.1) scaleY(1.05); opacity: 0.85; }
-            }
-            @keyframes dripFall {
-                0% { transform: translateY(0) scaleY(1); opacity: 0.5; }
-                50% { transform: translateY(10px) scaleY(1.6); opacity: 0.35; }
-                80% { transform: translateY(16px) scaleY(0.6) scaleX(1.4); opacity: 0.2; }
-                100% { transform: translateY(20px) scaleY(0.3) scaleX(1.8); opacity: 0; }
-            }
-            @keyframes bubblePop {
-                0% { r: 1.5; opacity: 0.5; }
-                70% { r: 3; opacity: 0.3; }
-                85% { r: 3.5; opacity: 0.1; }
-                100% { r: 0; opacity: 0; }
-            }
-            @keyframes sheenGlide {
-                0%, 100% { opacity: 0.15; transform: translateX(0); }
-                50% { opacity: 0.08; transform: translateX(3px); }
-            }
-            @keyframes wetShimmer {
-                0%, 100% { opacity: 0.25; }
-                50% { opacity: 0.45; }
-            }
-
-            .snail-svg { filter: drop-shadow(0 0 3px rgba(255,255,255,0.2)); }
+            /* Only apply expensive filters to the 1-2 special snails, not all 16 */
+            .snail-winner-svg { filter: drop-shadow(0 0 12px gold) drop-shadow(0 0 4px gold); }
+            .snail-mine-svg { filter: drop-shadow(0 0 5px rgba(100,255,100,0.4)); }
 
             /* Ring hover highlighting */
             .ring-hover { pointer-events: stroke; cursor: crosshair; }
@@ -227,8 +90,6 @@
             .ring-hover:hover circle { stroke: #5f5 !important; stroke-width: 2.5 !important; opacity: 1 !important; filter: drop-shadow(0 0 6px rgba(90, 255, 90, 0.5)); }
             .ring-hover:hover .ring-label { opacity: 1; }
             .ring-hover.ring-finish:hover circle { stroke: #FFD700 !important; stroke-width: 4 !important; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7)); }
-            .snail-winner-svg { filter: drop-shadow(0 0 12px gold) drop-shadow(0 0 4px gold); }
-            .snail-mine-svg { filter: drop-shadow(0 0 5px rgba(100,255,100,0.4)); }
         </style>
     </defs>
 
