@@ -5,12 +5,13 @@ const config = require('../config');
  * Format atomic units to display amount.
  * e.g. 100000000000 with 11 decimals → "1.00000000000"
  */
-function formatAtomic(atomicAmount, decimals) {
+function formatAtomic(atomicAmount, decimals, displayDecimals) {
     if (typeof atomicAmount === 'bigint') {
         atomicAmount = Number(atomicAmount);
     }
     const divisor = Math.pow(10, decimals);
-    return (atomicAmount / divisor).toFixed(decimals);
+    const dp = typeof displayDecimals === 'number' ? displayDecimals : decimals;
+    return (atomicAmount / divisor).toFixed(dp);
 }
 
 /**

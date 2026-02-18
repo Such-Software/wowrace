@@ -309,10 +309,23 @@ async function startServer() {
     // Set payout address (also handles session recovery for Tor users)
     app.post('/play/address', async (req, res) => {
         try {
+            if (!req.user) {
+                console.error('Address set error: no user in session');
+                return res.redirect('/play?error=session_error');
+            }
+
             const address = (req.body.address || '').trim();
             if (!address) return res.redirect('/play?error=invalid_address');
 
-            const validation = await wallet.validateAddress(address);
+            let validation;
+            try {
+                validation = await wallet.validateAddress(address);
+            } catch (walletErr) {
+                console.error('Wallet validation RPC error:', walletErr.message);
+                // If wallet is down, skip validation and accept the address
+                // (better to accept a bad address than block all users)
+                validation = { valid: true };
+            }
             if (!validation.valid) {
                 return res.redirect('/play?error=invalid_address');
             }
@@ -326,13 +339,14 @@ async function startServer() {
             if (existingUser.rows.length > 0) {
                 // Recover: point current session at the existing user
                 const oldUserId = existingUser.rows[0].id;
-                // Update session_id on the old user to claim it with this session
+                // Delete the new orphaned user FIRST to free up the session_id
+                // (no bets yet since address wasn't set)
+                await db.query('DELETE FROM users WHERE id = $1', [req.user.id]);
+                // Now update session_id on the old user to claim it with this session
                 await db.query(
                     'UPDATE users SET session_id = $2 WHERE id = $1',
                     [oldUserId, req.sessionID]
                 );
-                // Clean up the new orphaned user (no bets yet since address wasn't set)
-                await db.query('DELETE FROM users WHERE id = $1', [req.user.id]);
                 req.session.userId = oldUserId;
                 return res.redirect('/play?session_recovered=1');
             }
@@ -340,7 +354,7 @@ async function startServer() {
             await db.query('UPDATE users SET payout_address = $2 WHERE id = $1', [req.user.id, address]);
             res.redirect('/play?address_set=1');
         } catch (err) {
-            console.error('Address set error:', err.message);
+            console.error('Address set error:', err.message, err.stack);
             res.redirect('/play?error=server_error');
         }
     });
@@ -408,6 +422,151 @@ async function startServer() {
             res.render('results', locals);
         } catch (err) {
             console.error('Results page error:', err.message);
+            res.status(500).send('Server error');
+        }
+    });
+
+    // Leaderboard / Loserboard
+    app.get('/leaderboard', async (req, res) => {
+        try {
+            const locals = baseLocals(req);
+            const tab = req.query.tab === 'losers' ? 'losers' : 'winners';
+
+            let rows;
+            if (tab === 'winners') {
+                const result = await db.query(`
+                    SELECT
+                        u.id, u.payout_address, u.total_won, u.total_wagered,
+                        COUNT(DISTINCT b.id) FILTER (
+                            WHERE b.is_house = false AND r.status = 'finished' AND r.winner_snail = b.snail
+                        ) AS win_count,
+                        (SELECT b2.snail FROM bets b2
+                         WHERE b2.user_id = u.id AND (b2.is_house = false OR b2.is_house IS NULL)
+                         GROUP BY b2.snail ORDER BY COUNT(*) DESC LIMIT 1
+                        ) AS favorite_snail
+                    FROM users u
+                    LEFT JOIN bets b ON b.user_id = u.id AND (b.is_house = false OR b.is_house IS NULL)
+                    LEFT JOIN races r ON r.id = b.race_id
+                    WHERE u.payout_address IS NOT NULL AND u.total_won > 0
+                    GROUP BY u.id
+                    ORDER BY u.total_won DESC
+                    LIMIT 50
+                `);
+                rows = result.rows;
+            } else {
+                const result = await db.query(`
+                    SELECT u.id, u.payout_address, u.total_wagered, u.total_won,
+                           (u.total_wagered - u.total_won) AS net_loss
+                    FROM users u
+                    WHERE u.payout_address IS NOT NULL AND u.total_wagered > u.total_won
+                    ORDER BY (u.total_wagered - u.total_won) DESC
+                    LIMIT 50
+                `);
+                rows = result.rows;
+            }
+
+            locals.tab = tab;
+            locals.rows = rows;
+            locals.refreshInterval = 0;
+            locals.pageTitle = tab === 'winners' ? 'WowRace - Leaderboard' : 'WowRace - Loserboard';
+            res.render('leaderboard', locals);
+        } catch (err) {
+            console.error('Leaderboard error:', err.message);
+            res.status(500).send('Server error');
+        }
+    });
+
+    // Player stats
+    app.get('/stats', async (req, res) => {
+        try {
+            const locals = baseLocals(req);
+            const address = (req.query.address || '').trim();
+
+            if (!address) {
+                locals.statsUser = null;
+                locals.lookupAddress = req.user?.payout_address || '';
+                locals.refreshInterval = 0;
+                locals.pageTitle = 'WowRace - Player Stats';
+                locals.error = req.query.error || null;
+                return res.render('stats', locals);
+            }
+
+            const userResult = await db.query(
+                'SELECT * FROM users WHERE payout_address = $1', [address]
+            );
+            if (userResult.rows.length === 0) {
+                return res.redirect('/stats?error=not_found');
+            }
+
+            const statsUser = userResult.rows[0];
+
+            // Bet aggregates
+            const betStatsResult = await db.query(`
+                SELECT
+                    COUNT(DISTINCT b.race_id) AS races_bet,
+                    COUNT(b.id) AS total_bets,
+                    COUNT(b.id) FILTER (WHERE r.status = 'finished' AND r.winner_snail = b.snail) AS wins,
+                    COUNT(b.id) FILTER (WHERE r.status = 'finished' AND r.winner_snail != b.snail) AS losses
+                FROM bets b
+                JOIN races r ON r.id = b.race_id
+                WHERE b.user_id = $1 AND (b.is_house = false OR b.is_house IS NULL)
+            `, [statsUser.id]);
+
+            // Favorite snail
+            const favResult = await db.query(`
+                SELECT snail, COUNT(*) AS cnt FROM bets
+                WHERE user_id = $1 AND (is_house = false OR is_house IS NULL)
+                GROUP BY snail ORDER BY cnt DESC LIMIT 1
+            `, [statsUser.id]);
+
+            // Streak (per-race: win if ANY bet in that race won)
+            const streakResult = await db.query(`
+                SELECT r.race_number, BOOL_OR(r.winner_snail = b.snail) AS race_won
+                FROM bets b
+                JOIN races r ON r.id = b.race_id
+                WHERE b.user_id = $1 AND (b.is_house = false OR b.is_house IS NULL) AND r.status = 'finished'
+                GROUP BY r.race_number, r.id
+                ORDER BY r.race_number DESC
+            `, [statsUser.id]);
+
+            let streakType = null;
+            let streakCount = 0;
+            for (const row of streakResult.rows) {
+                const won = row.race_won;
+                if (streakType === null) {
+                    streakType = won ? 'W' : 'L';
+                    streakCount = 1;
+                } else if ((won && streakType === 'W') || (!won && streakType === 'L')) {
+                    streakCount++;
+                } else {
+                    break;
+                }
+            }
+
+            // Recent bets
+            const recentResult = await db.query(`
+                SELECT b.snail, b.amount, r.race_number, r.winner_snail, r.finished_at,
+                       (r.winner_snail = b.snail) AS is_win
+                FROM bets b
+                JOIN races r ON r.id = b.race_id
+                WHERE b.user_id = $1 AND (b.is_house = false OR b.is_house IS NULL) AND r.status = 'finished'
+                ORDER BY r.race_number DESC
+                LIMIT 20
+            `, [statsUser.id]);
+
+            locals.statsUser = statsUser;
+            locals.address = address;
+            locals.betStats = betStatsResult.rows[0];
+            locals.favoriteSnail = favResult.rows.length > 0 ? favResult.rows[0].snail : null;
+            locals.streakType = streakType;
+            locals.streakCount = streakCount;
+            locals.recentBets = recentResult.rows;
+            locals.refreshInterval = 0;
+            locals.pageTitle = 'WowRace - Player Stats';
+            locals.error = null;
+            res.render('stats', locals);
+        } catch (err) {
+            console.error('Stats page error:', err.message);
             res.status(500).send('Server error');
         }
     });

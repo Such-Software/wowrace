@@ -12,6 +12,7 @@
         <% } else if (error === 'invalid_address') { %>Invalid Wownero address.
         <% } else if (error === 'snail_conflict') { %>Your snails were taken by another player before your payment confirmed. Your payment has been flagged for refund - contact the operator.
         <% } else if (error === 'payment_expired') { %>Payment expired - the betting period ended.
+        <% } else if (error === 'session_error') { %>Session error - please refresh and try again.
         <% } else { %>Something went wrong. Please try again.<% } %>
     </div>
     <% } %>

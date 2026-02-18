@@ -29,26 +29,6 @@
 
         <button type="submit" class="btn-bet">Place Bet</button>
     </form>
-
-    <% if (!user || !user.payout_address) { %>
-    <div class="address-notice">
-        <p><strong>Set your payout address</strong> to place bets and receive winnings:</p>
-        <form method="POST" action="/play/address" class="address-form">
-            <input type="text" name="address" placeholder="Your Wownero address" class="address-input" required>
-            <button type="submit" class="btn-address">Set Address</button>
-        </form>
-        <p class="session-hint">Lost your session? Enter your previous payout address to recover your bets.</p>
-    </div>
-    <% } else { %>
-    <div class="address-set">
-        Payout address: <code><%= user.payout_address.substring(0, 12) %>...<%=
-            user.payout_address.substring(user.payout_address.length - 6) %></code>
-        <form method="POST" action="/play/address" class="address-form inline">
-            <input type="text" name="address" placeholder="Change address" class="address-input small">
-            <button type="submit" class="btn-address">Update</button>
-        </form>
-    </div>
-    <% } %>
 </div>
 <% } else { %>
 <div class="betting-closed">
@@ -81,5 +61,25 @@
         <% } %>
     </div>
     <% } %>
+</div>
+<% } %>
+
+<% if (!user || !user.payout_address) { %>
+<div class="address-notice">
+    <p><strong>Set your payout address</strong> to place bets and receive winnings:</p>
+    <form method="POST" action="/play/address" class="address-form">
+        <input type="text" name="address" placeholder="Your Wownero address" class="address-input" required>
+        <button type="submit" class="btn-address">Set Address</button>
+    </form>
+    <p class="session-hint">Lost your session? Enter your previous payout address to recover your bets.</p>
+</div>
+<% } else { %>
+<div class="address-set">
+    Payout address: <code><%= user.payout_address.substring(0, 12) %>...<%=
+        user.payout_address.substring(user.payout_address.length - 6) %></code>
+    <form method="POST" action="/play/address" class="address-form inline">
+        <input type="text" name="address" placeholder="Change address" class="address-input small">
+        <button type="submit" class="btn-address">Update</button>
+    </form>
 </div>
 <% } %>

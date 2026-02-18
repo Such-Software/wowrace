@@ -1,0 +1,69 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="leaderboard-page">
+    <h2><%- tab === 'winners' ? 'Leaderboard' : 'Loserboard' %></h2>
+
+    <div class="board-tabs">
+        <a href="/leaderboard" class="board-tab<%- tab === 'winners' ? ' active' : '' %>">Winners</a>
+        <a href="/leaderboard?tab=losers" class="board-tab<%- tab === 'losers' ? ' active' : '' %>">Losers</a>
+    </div>
+
+    <% if (rows.length === 0) { %>
+    <p class="no-results">No data yet. <a href="/play">Be the first!</a></p>
+    <% } else if (tab === 'winners') { %>
+    <table class="results-table board-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>Total Won</th>
+                <th>Wagered</th>
+                <th>Wins</th>
+                <th>Fav</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% rows.forEach(function(r, i) { %>
+            <tr<%- i < 3 ? ' class="podium podium-' + (i+1) + '"' : '' %>>
+                <td class="rank-col"><%- i + 1 %></td>
+                <td class="address-col"><%- r.payout_address.substring(0, 3) %>...<%- r.payout_address.slice(-3) %></td>
+                <td class="amount-won"><%- formatAtomic(parseInt(r.total_won), crypto.decimals, 2) %> <%- crypto.type %></td>
+                <td><%- formatAtomic(parseInt(r.total_wagered), crypto.decimals, 2) %></td>
+                <td><%- r.win_count %></td>
+                <td>
+                    <% if (r.favorite_snail) { %>
+                    <span class="snail-mini" style="color: <%- snailColors[parseInt(r.favorite_snail, 16)] %>"><%- r.favorite_snail.toUpperCase() %></span>
+                    <% } else { %>-<% } %>
+                </td>
+            </tr>
+            <% }); %>
+        </tbody>
+    </table>
+    <% } else { %>
+    <table class="results-table board-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>Net Loss</th>
+                <th>Wagered</th>
+                <th>Won</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% rows.forEach(function(r, i) { %>
+            <tr<%- i < 3 ? ' class="podium podium-' + (i+1) + '"' : '' %>>
+                <td class="rank-col"><%- i + 1 %></td>
+                <td class="address-col"><%- r.payout_address.substring(0, 3) %>...<%- r.payout_address.slice(-3) %></td>
+                <td class="amount-lost"><%- formatAtomic(parseInt(r.net_loss), crypto.decimals, 2) %> <%- crypto.type %></td>
+                <td><%- formatAtomic(parseInt(r.total_wagered), crypto.decimals, 2) %></td>
+                <td><%- formatAtomic(parseInt(r.total_won), crypto.decimals, 2) %></td>
+            </tr>
+            <% }); %>
+        </tbody>
+    </table>
+    <% } %>
+</main>
+
+<%- include('partials/footer') %>

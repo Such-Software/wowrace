@@ -1,0 +1,116 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="stats-page">
+    <h2>Player Stats</h2>
+
+    <% if (error === 'not_found') { %>
+    <div class="alert alert-error">No player found with that address.</div>
+    <% } %>
+
+    <% if (!statsUser) { %>
+    <div class="stats-lookup">
+        <p>Enter a payout address to view player statistics:</p>
+        <form method="GET" action="/stats" class="stats-form">
+            <input type="text" name="address" value="<%- lookupAddress %>" placeholder="Wownero payout address" class="address-input" required>
+            <button type="submit" class="btn-bet">Look Up</button>
+        </form>
+        <% if (lookupAddress) { %>
+        <p class="session-hint">Your address is pre-filled. <a href="/stats?address=<%- encodeURIComponent(lookupAddress) %>">View your stats</a></p>
+        <% } %>
+    </div>
+    <% } else { %>
+
+    <div class="stats-address-bar">
+        <span class="stats-label">Player:</span>
+        <code class="stats-full-address"><%- address %></code>
+    </div>
+
+    <div class="stats-cards">
+        <div class="stat-card">
+            <div class="stat-value"><%- betStats.races_bet %></div>
+            <div class="stat-label">Races</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value"><%- betStats.total_bets %></div>
+            <div class="stat-label">Bets Placed</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value stat-win"><%- betStats.wins %></div>
+            <div class="stat-label">Wins</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value stat-loss"><%- betStats.losses %></div>
+            <div class="stat-label">Losses</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value"><%- parseInt(betStats.total_bets) > 0 ? (parseInt(betStats.wins) / parseInt(betStats.total_bets) * 100).toFixed(1) + '%' : '0%' %></div>
+            <div class="stat-label">Win Rate</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value"><%- formatAtomic(parseInt(statsUser.total_wagered), crypto.decimals, 2) %></div>
+            <div class="stat-label">Total Wagered</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value"><%- formatAtomic(parseInt(statsUser.total_won), crypto.decimals, 2) %></div>
+            <div class="stat-label">Total Won</div>
+        </div>
+        <div class="stat-card">
+            <% const netPL = parseInt(statsUser.total_won) - parseInt(statsUser.total_wagered); const isProfit = netPL >= 0; %>
+            <div class="stat-value <%- isProfit ? 'stat-win' : 'stat-loss' %>"><%- isProfit ? '+' : '' %><%- formatAtomic(Math.abs(netPL), crypto.decimals, 2) %> <%- crypto.type %></div>
+            <div class="stat-label">Net <%- isProfit ? 'Profit' : 'Loss' %></div>
+        </div>
+    </div>
+
+    <% if (favoriteSnail || streakCount > 0) { %>
+    <div class="stats-details">
+        <% if (favoriteSnail) { %>
+        <div class="stats-detail-row">
+            <span class="stats-label">Favorite Snail:</span>
+            <span class="snail-mini" style="color: <%- snailColors[parseInt(favoriteSnail, 16)] %>"><%- favoriteSnail.toUpperCase() %></span>
+        </div>
+        <% } %>
+        <% if (streakCount > 0) { %>
+        <div class="stats-detail-row">
+            <span class="stats-label">Current Streak:</span>
+            <span class="<%- streakType === 'W' ? 'stat-win' : 'stat-loss' %>"><%- streakCount %> <%- streakType === 'W' ? 'Win' : 'Loss' %><%- streakCount > 1 ? 's' : '' %></span>
+        </div>
+        <% } %>
+    </div>
+    <% } %>
+
+    <% if (recentBets.length > 0) { %>
+    <h3>Recent Bets</h3>
+    <table class="results-table">
+        <thead>
+            <tr>
+                <th>Race</th>
+                <th>Your Snail</th>
+                <th>Winner</th>
+                <th>Result</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% recentBets.forEach(function(b) { %>
+            <tr>
+                <td><a href="/race/<%- b.race_number %>">#<%- b.race_number %></a></td>
+                <td><span class="snail-mini" style="color: <%- snailColors[parseInt(b.snail, 16)] %>"><%- b.snail.toUpperCase() %></span></td>
+                <td><span class="snail-mini" style="color: <%- snailColors[parseInt(b.winner_snail, 16)] %>"><%- b.winner_snail.toUpperCase() %></span></td>
+                <td class="<%- b.is_win ? 'stat-win' : 'stat-loss' %>"><%- b.is_win ? 'WIN' : 'LOSS' %></td>
+                <td><%- b.finished_at ? new Date(b.finished_at).toLocaleDateString() : '-' %></td>
+            </tr>
+            <% }); %>
+        </tbody>
+    </table>
+    <% } else { %>
+    <p class="no-results">No completed bets yet.</p>
+    <% } %>
+
+    <div class="stats-nav">
+        <a href="/stats">Look up another player</a>
+    </div>
+    <% } %>
+</main>
+
+<%- include('partials/footer') %>

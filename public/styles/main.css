@@ -729,6 +729,194 @@ h4 {
 .payout-processing { background: #1a1a3a; color: #88f; }
 .payout-failed { background: #2a0a0a; color: #f88; }
 
+/* === LEADERBOARD / LOSERBOARD === */
+
+.leaderboard-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.board-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.board-tab {
+    padding: 10px 24px;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.board-tab:hover {
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.board-tab.active {
+    color: var(--text-accent);
+    border-bottom-color: var(--text-accent);
+}
+
+.board-table .rank-col {
+    color: var(--text-muted);
+    width: 40px;
+}
+
+.board-table .address-col {
+    font-size: 12px;
+}
+
+.board-table .amount-won {
+    color: var(--green-bright);
+    font-weight: bold;
+}
+
+.board-table .amount-lost {
+    color: var(--red);
+    font-weight: bold;
+}
+
+.podium-1 td:first-child { color: var(--text-accent); font-weight: bold; font-size: 16px; }
+.podium-2 td:first-child { color: #c0c0c0; font-weight: bold; }
+.podium-3 td:first-child { color: #cd7f32; font-weight: bold; }
+.podium-1 { background: rgba(255, 215, 0, 0.04); }
+
+.snail-mini {
+    font-weight: bold;
+    font-size: 16px;
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    line-height: 24px;
+    text-align: center;
+    border: 2px solid currentColor;
+    border-radius: 4px;
+    background: var(--bg-primary);
+}
+
+/* === STATS PAGE === */
+
+.stats-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.stats-lookup {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    margin-top: 16px;
+    text-align: center;
+}
+
+.stats-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.stats-form .address-input { flex: 1; font-size: 12px; }
+.stats-form .btn-bet { width: auto; padding: 8px 20px; }
+
+.session-hint {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.stats-address-bar {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.stats-full-address {
+    color: var(--green);
+    font-size: 11px;
+    word-break: break-all;
+}
+
+.stats-label {
+    color: var(--text-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--text-accent);
+}
+
+.stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+.stat-win { color: var(--green-bright); }
+.stat-loss { color: var(--red); }
+
+.stats-details {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.stats-detail-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+}
+
+.stats-detail-row + .stats-detail-row {
+    border-top: 1px solid var(--border);
+}
+
+.stats-nav {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
 /* === FOOTER === */
 
 footer {
