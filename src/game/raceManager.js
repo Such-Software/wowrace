@@ -143,14 +143,14 @@ class RaceManager {
 
         console.log(`Race #${race.race_number} block ${blockSequence}: hash ...${lastChar}, positions updated`);
 
-        // Check for winner (first to ring 16)
-        const winner = snailMovement.checkWinner(newPositions, this.config.game.maxRing);
-        if (winner) {
-            await this.finishRace(race.id, winner, blockHeight);
+        // Check for winners (snails that reached ring 16)
+        const winners = snailMovement.checkWinner(newPositions, this.config.game.maxRing);
+        if (winners) {
+            await this.finishRace(race.id, winners, blockHeight);
             return;
         }
 
-        // Last block of race? Furthest snail wins
+        // Last block of race? Furthest snail(s) win
         if (blockSequence === racingBlocks - 1) {
             const allBlocks = await this.db.query(
                 'SELECT snail_positions, block_sequence FROM race_blocks WHERE race_id = $1 ORDER BY block_sequence',
@@ -206,24 +206,28 @@ class RaceManager {
         console.log(`Race #${race.race_number} transitioned to racing`);
     }
 
-    async finishRace(raceId, winnerSnail, winningBlock) {
+    async finishRace(raceId, winnerSnails, winningBlock) {
+        // winnerSnails is always an array now
+        const winners = Array.isArray(winnerSnails) ? winnerSnails : [winnerSnails];
+        const winnerStr = winners.join(',');
+
         await this.db.query(
             "UPDATE races SET status = 'finished', winner_snail = $2, winning_block = $3, finished_at = NOW() WHERE id = $1",
-            [raceId, winnerSnail, winningBlock]
+            [raceId, winnerStr, winningBlock]
         );
 
-        console.log(`Race finished! Winner: snail ${winnerSnail.toUpperCase()}`);
+        console.log(`Race finished! Winner${winners.length > 1 ? 's' : ''}: ${winners.map(w => w.toUpperCase()).join(', ')}`);
 
-        await this.processPayouts(raceId, winnerSnail);
+        await this.processPayouts(raceId, winners);
     }
 
-    async processPayouts(raceId, winnerSnail) {
+    async processPayouts(raceId, winnerSnails) {
         const betsResult = await this.db.query(
             'SELECT b.*, u.payout_address FROM bets b LEFT JOIN users u ON b.user_id = u.id WHERE b.race_id = $1',
             [raceId]
         );
 
-        const payouts = this.payoutCalc.calculate(winnerSnail, betsResult.rows);
+        const payouts = this.payoutCalc.calculate(winnerSnails, betsResult.rows);
 
         for (const payout of payouts) {
             if (!payout.bet.payout_address) {

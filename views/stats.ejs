@@ -96,7 +96,7 @@
             <tr>
                 <td><a href="/race/<%- b.race_number %>">#<%- b.race_number %></a></td>
                 <td><span class="snail-mini" style="color: <%- snailColors[parseInt(b.snail, 16)] %>"><%- b.snail.toUpperCase() %></span></td>
-                <td><span class="snail-mini" style="color: <%- snailColors[parseInt(b.winner_snail, 16)] %>"><%- b.winner_snail.toUpperCase() %></span></td>
+                <td><% b.winner_snail.split(',').forEach(function(w) { %><span class="snail-mini" style="color: <%- snailColors[parseInt(w, 16)] %>"><%- w.toUpperCase() %></span> <% }); %></td>
                 <td class="<%- b.is_win ? 'stat-win' : 'stat-loss' %>"><%- b.is_win ? 'WIN' : 'LOSS' %></td>
                 <td><%- b.finished_at ? new Date(b.finished_at).toLocaleDateString() : '-' %></td>
             </tr>

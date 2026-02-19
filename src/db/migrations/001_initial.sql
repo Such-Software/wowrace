@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS races (
     race_start_block INT NOT NULL,
     status VARCHAR(20) DEFAULT 'betting'
         CHECK (status IN ('betting', 'racing', 'finished')),
-    winner_snail CHAR(1),
+    winner_snail VARCHAR(32),
     winning_block INT,
     created_at TIMESTAMP DEFAULT NOW(),
     finished_at TIMESTAMP

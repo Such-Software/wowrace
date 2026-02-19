@@ -22,9 +22,9 @@
             <tr>
                 <td>#<%= r.race_number %></td>
                 <td>
-                    <span class="winner-chip" style="color: <%= snailColors[parseInt(r.winner_snail, 16)] %>">
-                        <%= r.winner_snail.toUpperCase() %>
-                    </span>
+                    <% r.winner_snail.split(',').forEach(function(w) { %>
+                    <span class="winner-chip" style="color: <%- snailColors[parseInt(w, 16)] %>"><%- w.toUpperCase() %></span>
+                    <% }); %>
                 </td>
                 <td><%= r.winning_block %></td>
                 <td><%= r.finished_at ? new Date(r.finished_at).toLocaleString() : '-' %></td>

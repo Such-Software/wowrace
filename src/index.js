@@ -438,7 +438,7 @@ async function startServer() {
                     SELECT
                         u.id, u.payout_address, u.total_won, u.total_wagered,
                         COUNT(DISTINCT b.id) FILTER (
-                            WHERE b.is_house = false AND r.status = 'finished' AND r.winner_snail = b.snail
+                            WHERE b.is_house = false AND r.status = 'finished' AND b.snail = ANY(string_to_array(r.winner_snail, ','))
                         ) AS win_count,
                         (SELECT b2.snail FROM bets b2
                          WHERE b2.user_id = u.id AND (b2.is_house = false OR b2.is_house IS NULL)
@@ -505,8 +505,8 @@ async function startServer() {
                 SELECT
                     COUNT(DISTINCT b.race_id) AS races_bet,
                     COUNT(b.id) AS total_bets,
-                    COUNT(b.id) FILTER (WHERE r.status = 'finished' AND r.winner_snail = b.snail) AS wins,
-                    COUNT(b.id) FILTER (WHERE r.status = 'finished' AND r.winner_snail != b.snail) AS losses
+                    COUNT(b.id) FILTER (WHERE r.status = 'finished' AND b.snail = ANY(string_to_array(r.winner_snail, ','))) AS wins,
+                    COUNT(b.id) FILTER (WHERE r.status = 'finished' AND NOT b.snail = ANY(string_to_array(r.winner_snail, ','))) AS losses
                 FROM bets b
                 JOIN races r ON r.id = b.race_id
                 WHERE b.user_id = $1 AND (b.is_house = false OR b.is_house IS NULL)
@@ -521,7 +521,7 @@ async function startServer() {
 
             // Streak (per-race: win if ANY bet in that race won)
             const streakResult = await db.query(`
-                SELECT r.race_number, BOOL_OR(r.winner_snail = b.snail) AS race_won
+                SELECT r.race_number, BOOL_OR(b.snail = ANY(string_to_array(r.winner_snail, ','))) AS race_won
                 FROM bets b
                 JOIN races r ON r.id = b.race_id
                 WHERE b.user_id = $1 AND (b.is_house = false OR b.is_house IS NULL) AND r.status = 'finished'
@@ -546,7 +546,7 @@ async function startServer() {
             // Recent bets
             const recentResult = await db.query(`
                 SELECT b.snail, b.amount, r.race_number, r.winner_snail, r.finished_at,
-                       (r.winner_snail = b.snail) AS is_win
+                       (b.snail = ANY(string_to_array(r.winner_snail, ','))) AS is_win
                 FROM bets b
                 JOIN races r ON r.id = b.race_id
                 WHERE b.user_id = $1 AND (b.is_house = false OR b.is_house IS NULL) AND r.status = 'finished'

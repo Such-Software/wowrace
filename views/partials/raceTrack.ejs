@@ -268,7 +268,7 @@
         const sy = centerY + Math.sin(angle) * radius;
         const color = snailColors[i];
         const palette = snailPalettes[i];
-        const isWinner = (typeof race !== 'undefined' && race && race.winner_snail === snailChar);
+        const isWinner = (typeof race !== 'undefined' && race && race.winner_snail && race.winner_snail.split(',').includes(snailChar));
         const isUserBet = (typeof userBetSnails !== 'undefined' && userBetSnails.includes(snailChar));
         const rotDeg = i * 22.5;
     %>

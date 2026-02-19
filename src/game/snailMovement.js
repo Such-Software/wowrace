@@ -40,60 +40,39 @@ function calculateMovements(hashLastChar, currentPositions, maxRing = 16) {
 }
 
 /**
- * Check if any snail has reached the finish ring.
- * Returns the winning snail char or null.
+ * Check if any snails have reached the finish ring.
+ * Returns array of winning snail chars, or null if none.
  */
 function checkWinner(positions, maxRing = 16) {
+    const winners = [];
     for (const [snail, ring] of Object.entries(positions)) {
-        if (ring >= maxRing) return snail;
+        if (ring >= maxRing) winners.push(snail);
     }
-    return null;
+    return winners.length > 0 ? winners : null;
 }
 
 /**
- * Determine the furthest snail after all race blocks.
- * Ties broken by who reached their final position earliest.
+ * Determine the furthest snail(s) after all race blocks.
+ * Returns array of all snails tied for first place.
  */
 function determineFurthestSnail(raceBlocks) {
-    if (!raceBlocks || raceBlocks.length === 0) return '0';
+    if (!raceBlocks || raceBlocks.length === 0) return ['0'];
 
     const lastPositions = raceBlocks[raceBlocks.length - 1].snail_positions;
 
-    let bestSnail = null;
-    let bestRing = -1;
-    let bestReachedAt = Infinity;
-
-    for (const [snail, ring] of Object.entries(lastPositions)) {
-        if (ring > bestRing) {
-            // Find when this snail first reached this ring
-            let reachedAt = raceBlocks.length - 1;
-            for (let i = 0; i < raceBlocks.length; i++) {
-                if ((raceBlocks[i].snail_positions[snail] || 0) >= ring) {
-                    reachedAt = i;
-                    break;
-                }
-            }
-            bestSnail = snail;
-            bestRing = ring;
-            bestReachedAt = reachedAt;
-        } else if (ring === bestRing) {
-            // Tie - check who got there first
-            let reachedAt = raceBlocks.length - 1;
-            for (let i = 0; i < raceBlocks.length; i++) {
-                if ((raceBlocks[i].snail_positions[snail] || 0) >= ring) {
-                    reachedAt = i;
-                    break;
-                }
-            }
-            if (reachedAt < bestReachedAt) {
-                bestSnail = snail;
-                bestRing = ring;
-                bestReachedAt = reachedAt;
-            }
-        }
+    // Find the maximum ring
+    let maxRing = -1;
+    for (const ring of Object.values(lastPositions)) {
+        if (ring > maxRing) maxRing = ring;
     }
 
-    return bestSnail;
+    // Return all snails at that ring
+    const winners = [];
+    for (const [snail, ring] of Object.entries(lastPositions)) {
+        if (ring === maxRing) winners.push(snail);
+    }
+
+    return winners;
 }
 
 /**

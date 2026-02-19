@@ -53,7 +53,7 @@
 
             <% if (race && race.status === 'finished') { %>
             <div class="race-result">
-                <h3>Winner: Snail <%= race.winner_snail.toUpperCase() %></h3>
+                <h3>Winner<%= race.winner_snail.includes(',') ? 's' : '' %>: Snail <%= race.winner_snail.split(',').map(function(s) { return s.toUpperCase(); }).join(', ') %></h3>
                 <p>Winning block: <%= race.winning_block %></p>
                 <p><a href="/play">Next race &rarr;</a></p>
             </div>
