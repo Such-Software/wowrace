@@ -227,18 +227,36 @@ async function startServer() {
             const race = raceResult.rows[0];
             if (!race) return res.redirect('/play?error=no_race');
 
-            // Check availability
-            for (const s of validSnails) {
-                const existing = await db.query(
-                    'SELECT 1 FROM bets WHERE race_id = $1 AND snail = $2', [race.id, s]
-                );
-                if (existing.rows.length > 0) {
+            // Reserve snails atomically via UNIQUE constraint
+            const betAmount = Number(config.game.betAmount);
+            let reservedBetIds;
+            try {
+                reservedBetIds = await db.withTransaction(async (client) => {
+                    const ids = [];
+                    for (const s of validSnails) {
+                        const result = await client.query(
+                            `INSERT INTO bets (race_id, user_id, snail, amount, is_house, payment_id)
+                             VALUES ($1, $2, $3, $4, FALSE, NULL)
+                             ON CONFLICT (race_id, snail) DO NOTHING
+                             RETURNING id`,
+                            [race.id, req.user.id, s, betAmount]
+                        );
+                        if (result.rows.length === 0) {
+                            throw new Error('SNAIL_TAKEN');
+                        }
+                        ids.push(result.rows[0].id);
+                    }
+                    return ids;
+                });
+            } catch (txErr) {
+                if (txErr.message === 'SNAIL_TAKEN') {
                     return res.redirect('/play?error=snail_taken');
                 }
+                throw txErr;
             }
 
             // Create subaddress
-            const totalAmount = Number(config.game.betAmount) * validSnails.length;
+            const totalAmount = betAmount * validSnails.length;
             const label = `race_${raceNumber}_user_${req.user.id}_${Date.now()}`;
             const sub = await wallet.createSubaddress(label);
 
@@ -248,6 +266,14 @@ async function startServer() {
                  VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
                 [req.user.id, race.id, sub.address, sub.addressIndex, totalAmount, validSnails.join(',')]
             );
+
+            // Link reserved bets to payment
+            for (const betId of reservedBetIds) {
+                await db.query(
+                    'UPDATE bets SET payment_id = $2 WHERE id = $1',
+                    [betId, payment.rows[0].id]
+                );
+            }
 
             res.redirect('/play/pay/' + payment.rows[0].id);
         } catch (err) {

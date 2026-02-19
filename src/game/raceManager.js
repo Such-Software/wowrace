@@ -182,6 +182,15 @@ class RaceManager {
     }
 
     async transitionToRacing(race) {
+        // Clean up unpaid reservations (bets created at bet time but never paid for)
+        const deleted = await this.db.query(
+            'DELETE FROM bets WHERE race_id = $1 AND payment_id IS NULL AND is_house = false RETURNING snail',
+            [race.id]
+        );
+        if (deleted.rows.length > 0) {
+            console.log(`Race #${race.race_number}: cleaned up ${deleted.rows.length} unpaid reservation(s): ${deleted.rows.map(r => r.snail).join(',')}`);
+        }
+
         // Fill unbetted snails with house bets
         const existingBets = await this.db.query(
             'SELECT snail FROM bets WHERE race_id = $1', [race.id]
