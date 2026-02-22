@@ -267,14 +267,6 @@ async function startServer() {
                 [req.user.id, race.id, sub.address, sub.addressIndex, totalAmount, validSnails.join(',')]
             );
 
-            // Link reserved bets to payment
-            for (const betId of reservedBetIds) {
-                await db.query(
-                    'UPDATE bets SET payment_id = $2 WHERE id = $1',
-                    [betId, payment.rows[0].id]
-                );
-            }
-
             res.redirect('/play/pay/' + payment.rows[0].id);
         } catch (err) {
             console.error('Bet submission error:', err.message);

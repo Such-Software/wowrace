@@ -232,7 +232,7 @@ class RaceManager {
 
     async processPayouts(raceId, winnerSnails) {
         const betsResult = await this.db.query(
-            'SELECT b.*, u.payout_address FROM bets b LEFT JOIN users u ON b.user_id = u.id WHERE b.race_id = $1',
+            'SELECT b.*, u.payout_address FROM bets b LEFT JOIN users u ON b.user_id = u.id WHERE b.race_id = $1 AND (b.is_house = true OR b.payment_id IS NOT NULL)',
             [raceId]
         );
 
