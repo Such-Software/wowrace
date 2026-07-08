@@ -18,38 +18,8 @@
             <strong><%= blocksRemaining %></strong> blocks remaining
         </div>
 
-        <div class="hero-snail-art">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="120" height="120" class="landing-snail">
-                <style>
-                    .ls-body { animation: ls-creep 1.8s ease-in-out infinite; transform-origin: 100px 110px; }
-                    .ls-tentL { animation: ls-swayL 2s ease-in-out infinite; transform-origin: 88px 62px; }
-                    .ls-tentR { animation: ls-swayR 2s ease-in-out infinite 0.2s; transform-origin: 112px 62px; }
-                    .ls-shell { animation: ls-rock 2.5s ease-in-out infinite; transform-origin: 100px 100px; }
-                    @keyframes ls-creep { 0%,100%{transform:scaleY(1) scaleX(1)} 35%{transform:scaleY(1.015) scaleX(0.99)} 70%{transform:scaleY(0.985) scaleX(1.01)} }
-                    @keyframes ls-swayL { 0%,100%{transform:rotate(0)} 50%{transform:rotate(-4deg)} }
-                    @keyframes ls-swayR { 0%,100%{transform:rotate(0)} 50%{transform:rotate(4deg)} }
-                    @keyframes ls-rock { 0%,100%{transform:rotate(0) translateY(0)} 50%{transform:rotate(.6deg) translateY(-.5px)} }
-                </style>
-                <g class="ls-body">
-                    <path d="M100 160 Q85 155 72 140 Q60 125 58 108 Q56 92 62 78 Q68 68 80 60 Q90 54 100 50 Q110 54 120 60 Q132 68 138 78 Q144 92 142 108 Q140 125 128 140 Q115 155 100 160Z" fill="#FF69B4"/>
-                    <path d="M100 162 Q82 157 68 142 Q54 126 52 106 Q50 88 58 74 Q65 63 78 56 Q90 50 100 46 Q110 50 122 56 Q135 63 142 74 Q150 88 148 106 Q146 126 132 142 Q118 157 100 162Z" fill="#FF85C2" opacity="0.5"/>
-                </g>
-                <g class="ls-tentL">
-                    <path d="M90 62 Q82 45 76 32" fill="none" stroke="#FFB6C1" stroke-width="2.5" stroke-linecap="round"/>
-                    <circle cx="76" cy="30" r="3" fill="#FF85C2" stroke="#CC1177" stroke-width="0.8"/>
-                </g>
-                <g class="ls-tentR">
-                    <path d="M110 62 Q118 45 124 32" fill="none" stroke="#FFB6C1" stroke-width="2.5" stroke-linecap="round"/>
-                    <circle cx="124" cy="30" r="3" fill="#FF85C2" stroke="#CC1177" stroke-width="0.8"/>
-                </g>
-                <g class="ls-shell">
-                    <ellipse cx="100" cy="102" rx="32" ry="28" fill="#FFD700"/>
-                    <path d="M72 95 Q80 82 100 78 Q120 82 128 95" fill="none" stroke="#FFAA00" stroke-width="1.8" opacity="0.6"/>
-                    <path d="M76 104 Q84 88 100 84 Q116 88 124 104" fill="none" stroke="#FF69B4" stroke-width="1.5" opacity="0.5"/>
-                    <ellipse cx="100" cy="105" rx="10" ry="9" fill="#FFD700" opacity="0.5"/>
-                    <ellipse cx="90" cy="88" rx="14" ry="8" fill="white" opacity="0.12" transform="rotate(-20 90 88)"/>
-                </g>
-            </svg>
+        <div class="hero-snail-art" aria-hidden="true">
+            <%- include('partials/cssSnail') %>
         </div>
 
         <a href="/play" class="cta-button">ENTER THE RACE</a>
@@ -57,10 +27,10 @@
 
     <!-- Decorative corner snails -->
     <div class="deco-snail deco-top-right">
-        <img src="/images/snail_climbing.svg" alt="">
+        <%- include('partials/cssSnail') %>
     </div>
     <div class="deco-snail deco-bottom-left">
-        <img src="/images/snail_sleeping.svg" alt="">
+        <%- include('partials/cssSnail') %>
     </div>
 
     <section class="info-section">
@@ -79,7 +49,7 @@
     </section>
 
     <div class="section-divider">
-        <img src="/images/snail2.svg" alt="" class="divider-snail divider-snail-right">
+        <%- include('partials/cssSnail', { className: 'divider-snail divider-snail-right' }) %>
     </div>
 
     <section class="info-section">
@@ -153,27 +123,25 @@
         </p>
 
         <div class="hex-wheel">
-            <svg viewBox="0 0 200 200" width="200" height="200">
-                <circle cx="100" cy="100" r="80" fill="none" stroke="#1a3a1a" stroke-width="1"/>
+            <div class="hex-wheel-css" aria-label="Hex wheel diagram">
                 <% for (let i = 0; i < 16; i++) { %>
                 <%
                     const angle = (i * 22.5 - 90) * (Math.PI / 180);
-                    const x = 100 + Math.cos(angle) * 80;
-                    const y = 100 + Math.sin(angle) * 80;
+                    const x = 50 + Math.cos(angle) * 40;
+                    const y = 50 + Math.sin(angle) * 40;
                 %>
-                <circle cx="<%= x.toFixed(1) %>" cy="<%= y.toFixed(1) %>" r="14"
-                        fill="<%= snailColors[i] %>" opacity="0.8"/>
-                <text x="<%= x.toFixed(1) %>" y="<%= (y + 4).toFixed(1) %>"
-                      text-anchor="middle" font-size="11" font-weight="bold"
-                      fill="#fff" font-family="monospace"><%= hexChars[i].toUpperCase() %></text>
+                <span class="hex-wheel-chip"
+                      style="--chip-x: <%= x.toFixed(2) %>%; --chip-y: <%= y.toFixed(2) %>%; --chip-color: <%= snailColors[i] %>">
+                    <%= hexChars[i].toUpperCase() %>
+                </span>
                 <% } %>
-            </svg>
+            </div>
             <p style="font-size: 11px; color: #666;">The hex wheel &mdash; adjacent chars are close, opposite chars are far</p>
         </div>
     </section>
 
     <div class="section-divider">
-        <img src="/images/snail3.svg" alt="" class="divider-snail divider-snail-left">
+        <%- include('partials/cssSnail', { className: 'divider-snail divider-snail-left' }) %>
     </div>
 
     <section class="info-section">
@@ -216,7 +184,7 @@
     </section>
 
     <div class="section-divider">
-        <img src="/images/snail1.svg" alt="" class="divider-snail divider-snail-right">
+        <%- include('partials/cssSnail', { className: 'divider-snail divider-snail-right' }) %>
     </div>
 
     <section class="info-section">

@@ -1,287 +1,90 @@
 <%
     const maxRing = config.maxRing || 16;
-    const svgSize = 1000;
-    const centerX = svgSize / 2;
-    const centerY = svgSize / 2;
+    const trackSize = 1000;
+    const centerX = trackSize / 2;
+    const centerY = trackSize / 2;
     const ringSpacing = 28;
-    const snailSize = 90;
+    const activeRaceNumber = typeof raceNumber !== 'undefined' ? raceNumber : '';
+    const displayRaceNumber = (typeof race !== 'undefined' && race && race.race_number) ? race.race_number : activeRaceNumber;
+    const winnerSnails = (typeof race !== 'undefined' && race && race.winner_snail)
+        ? race.winner_snail.split(',')
+        : [];
+    const betSnails = typeof userBetSnails !== 'undefined' ? userBetSnails : [];
+
+    const raceRows = Array.from(hexChars).map(function(char, index) {
+        const ring = Number(positions[char] || 0);
+        const angle = (index * 22.5 - 90) * (Math.PI / 180);
+        const angleDeg = index * 22.5 - 90;
+        const radius = (ring + 1.5) * ringSpacing;
+        return {
+            char,
+            color: snailColors[index],
+            ring,
+            x: ((centerX + Math.cos(angle) * radius) / trackSize * 100).toFixed(2),
+            y: ((centerY + Math.sin(angle) * radius) / trackSize * 100).toFixed(2),
+            angleDeg: angleDeg.toFixed(1),
+            labelAngleDeg: (-angleDeg).toFixed(1),
+            trailWidth: (radius / trackSize * 100).toFixed(2),
+            isWinner: winnerSnails.includes(char),
+            isUserBet: betSnails.includes(char)
+        };
+    });
+
+    const leadRing = raceRows.reduce(function(max, row) {
+        return Math.max(max, row.ring);
+    }, 0);
+
+    const trackRings = Array.from({ length: maxRing }, function(_, idx) {
+        const r = idx + 1;
+        const radius = r * ringSpacing;
+        return {
+            ring: r,
+            isFinish: r === maxRing,
+            isMajor: r % 4 === 0,
+            size: (radius * 2 / trackSize * 100).toFixed(2),
+            left: ((centerX - radius) / trackSize * 100).toFixed(2),
+            top: ((centerY - radius) / trackSize * 100).toFixed(2),
+            color: r === maxRing ? '#FFD700' : (r % 2 === 0 ? '#2a4a2a' : '#1a3a3a'),
+            opacity: r === maxRing ? '1' : (r % 4 === 0 ? '0.75' : '0.55')
+        };
+    });
+
+    const zoomWidths = { 1: '72%', 2: '88%', 3: '100%' };
+    const containerWidth = zoomWidths[zoom] || '100%';
 %>
 
-<style>
-    /* Animation toggle switch */
-    .sr-only { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0; }
-    .ctrl-divider { color:#333; margin:0 8px; }
-    .anim-label { display:inline-flex; align-items:center; gap:5px; cursor:pointer; user-select:none; }
-    .anim-text { font-size:11px; color:#555; letter-spacing:0.5px; }
-    .anim-switch {
-        position:relative; display:inline-block;
-        width:30px; height:15px;
-        background:#1a1a1a; border-radius:8px;
-        border:1px solid #333; transition:background 0.2s;
-    }
-    .anim-switch::after {
-        content:''; position:absolute;
-        top:2px; left:2px;
-        width:11px; height:11px;
-        background:#555; border-radius:50%;
-        transition:transform 0.2s, background 0.2s;
-    }
-    #anim-toggle:checked ~ .race-controls .anim-text { color:#5f5; }
-    #anim-toggle:checked ~ .race-controls .anim-switch { background:#1a3a1a; border-color:#2a5a2a; }
-    #anim-toggle:checked ~ .race-controls .anim-switch::after { transform:translateX(13px); background:#5f5; }
-
-    /* === Keyframes === user opted in, full SVG repaint is acceptable */
-
-    /* All snails */
-    @keyframes snailBreathe { 0%,100%{opacity:.92} 50%{opacity:1} }
-    @keyframes bodyBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(1.5px)} }
-    @keyframes tentSwayL { 0%,100%{transform:translateX(0)} 50%{transform:translateX(-1.5px)} }
-    @keyframes tentSwayR { 0%,100%{transform:translateX(0)} 50%{transform:translateX(1.5px)} }
-    @keyframes oozePulse { 0%,100%{opacity:.85} 50%{opacity:1} }
-    @keyframes shellBreathe { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-1px)} }
-
-    /* Bigeye — blink + pupil wander */
-    @keyframes eyeBlink {
-        0%,44%,48%,100% { transform:scaleY(1); }
-        46% { transform:scaleY(0.08); }
-    }
-    @keyframes pupilLook {
-        0%,100% { transform:translate(0,0); }
-        25% { transform:translate(1.5px,0.5px); }
-        50% { transform:translate(-1px,-0.5px); }
-        75% { transform:translate(0.5px,-1px); }
-    }
-
-    /* Slimy — drips, bubbles, sheen */
-    @keyframes drip {
-        0%,55% { opacity:0; transform:translateY(0); }
-        65% { opacity:0.4; transform:translateY(2px); }
-        100% { opacity:0; transform:translateY(18px); }
-    }
-    @keyframes bubbleRise {
-        0%,45% { opacity:0; transform:translateY(0) scale(1); }
-        55% { opacity:0.5; transform:translateY(-2px) scale(1); }
-        100% { opacity:0; transform:translateY(-14px) scale(0.4); }
-    }
-    @keyframes sheenShimmer { 0%,100%{opacity:1} 50%{opacity:0.5} }
-
-    /* === Toggle-activated rules === */
-
-    /* All 16 snails */
-    #anim-toggle:checked ~ .race-container .snail-svg { animation:snailBreathe 3s ease-in-out infinite; }
-    #anim-toggle:checked ~ .race-container .body-group { animation:bodyBob 4s ease-in-out infinite; }
-    #anim-toggle:checked ~ .race-container .tent-upper-l,
-    #anim-toggle:checked ~ .race-container .tent-lower-l { animation:tentSwayL 3s ease-in-out infinite; }
-    #anim-toggle:checked ~ .race-container .tent-upper-r,
-    #anim-toggle:checked ~ .race-container .tent-lower-r { animation:tentSwayR 3s ease-in-out infinite; }
-    #anim-toggle:checked ~ .race-container .ooze-trail,
-    #anim-toggle:checked ~ .race-container .ooze-trail2,
-    #anim-toggle:checked ~ .race-container .ooze-main { animation:oozePulse 3.5s ease-in-out infinite; }
-    #anim-toggle:checked ~ .race-container .shell-group { animation:shellBreathe 5s ease-in-out infinite; }
-
-    /* Bigeye (snails 4-7) — blinking eyes + wandering pupils */
-    #anim-toggle:checked ~ .race-container .blink-l { animation:eyeBlink 5s ease-in-out infinite; transform-origin:70px 25px; }
-    #anim-toggle:checked ~ .race-container .blink-r { animation:eyeBlink 5s ease-in-out infinite; transform-origin:130px 23px; }
-    #anim-toggle:checked ~ .race-container .pupil-l,
-    #anim-toggle:checked ~ .race-container .pupil-r { animation:pupilLook 6s ease-in-out infinite; }
-
-    /* Slimy (snails 12-15) — ooze drips, bubbles, sheen */
-    #anim-toggle:checked ~ .race-container .drip1,
-    #anim-toggle:checked ~ .race-container .drip2,
-    #anim-toggle:checked ~ .race-container .drip3 { animation:drip 3.5s ease-in infinite; }
-    #anim-toggle:checked ~ .race-container .bubble1,
-    #anim-toggle:checked ~ .race-container .bubble2,
-    #anim-toggle:checked ~ .race-container .bubble3 { animation:bubbleRise 4s ease-out infinite; }
-    #anim-toggle:checked ~ .race-container .sheen { animation:sheenShimmer 4s ease-in-out infinite; }
-</style>
-
-<input type="checkbox" id="anim-toggle" class="sr-only"/>
 <div class="race-controls">
     <span class="zoom-label">Zoom:</span>
     <a href="?zoom=1" class="zoom-btn<%= zoom === 1 ? ' active' : '' %>">M</a>
     <a href="?zoom=2" class="zoom-btn<%= zoom === 2 ? ' active' : '' %>">L</a>
     <a href="?zoom=3" class="zoom-btn<%= zoom === 3 ? ' active' : '' %>">XL</a>
-    <span class="ctrl-divider">|</span>
-    <label for="anim-toggle" class="anim-label">
-        <span class="anim-text">Animate</span>
-        <span class="anim-switch"></span>
-    </label>
 </div>
 
-<%
-    // Use width percentage instead of transform:scale to avoid layout overflow
-    const zoomWidths = { 1: '80%', 2: '100%', 3: '100%' };
-    const containerWidth = zoomWidths[zoom] || '100%';
-    const zoomScale = zoom === 3 ? 'transform: scale(1.15); transform-origin: top center;' : '';
-%>
-<div class="race-container" style="width: <%= containerWidth %>; margin: 0 auto; overflow: hidden; <%= zoomScale %>">
-<svg viewBox="0 0 <%= svgSize %> <%= svgSize %>" xmlns="http://www.w3.org/2000/svg" class="race-track" style="width:100%;height:auto;display:block">
-    <defs>
-        <!-- Glow filters -->
-        <filter id="glow-gold" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="8" result="blur"/>
-            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-        </filter>
-        <filter id="glow-snail" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="2" result="blur"/>
-            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-        </filter>
-        <style>
-            /* Animations are controlled by the #anim-toggle checkbox via document CSS.
-             * Static styles only in here — filters + hover effects. */
-
-            /* Only apply expensive filters to the 1-2 special snails, not all 16 */
-            .snail-winner-svg { filter: drop-shadow(0 0 12px gold) drop-shadow(0 0 4px gold); }
-            .snail-mine-svg { filter: drop-shadow(0 0 5px rgba(100,255,100,0.4)); }
-
-            /* Ring hover highlighting */
-            .ring-hover { pointer-events: stroke; cursor: crosshair; }
-            .ring-hover .ring-label { opacity: 0; transition: opacity 0.15s; }
-            .ring-hover:hover circle { stroke: #5f5 !important; stroke-width: 2.5 !important; opacity: 1 !important; filter: drop-shadow(0 0 6px rgba(90, 255, 90, 0.5)); }
-            .ring-hover:hover .ring-label { opacity: 1; }
-            .ring-hover.ring-finish:hover circle { stroke: #FFD700 !important; stroke-width: 4 !important; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7)); }
-        </style>
-    </defs>
-
-    <!-- Background -->
-    <rect width="<%= svgSize %>" height="<%= svgSize %>" fill="#060606"/>
-
-    <!-- Radial grid lines -->
-    <% for (let i = 0; i < 16; i++) { %>
-    <%
-        const gridAngle = (i * 22.5 - 90) * (Math.PI / 180);
-        const outerR = (maxRing + 1) * ringSpacing;
-        const gx2 = centerX + Math.cos(gridAngle) * outerR;
-        const gy2 = centerY + Math.sin(gridAngle) * outerR;
-    %>
-    <line x1="<%= centerX %>" y1="<%= centerY %>"
-          x2="<%= gx2.toFixed(1) %>" y2="<%= gy2.toFixed(1) %>"
-          stroke="#162616" stroke-width="0.5" opacity="0.6"/>
-    <% } %>
-
-    <!-- Concentric rings (alternating colors for visibility) -->
-    <% for (let r = 1; r <= maxRing; r++) { %>
-    <%
-        const isFinish = r === maxRing;
-        const ringColor = isFinish ? '#FFD700' : (r % 2 === 0 ? '#2a4a2a' : '#1a3a3a');
-        const ringWidth = isFinish ? 3.5 : (r % 4 === 0 ? 1.2 : 0.8);
-        const ringOpacity = isFinish ? 1.0 : (r % 4 === 0 ? 0.7 : 0.5);
-    %>
-    <% if (isFinish) { %>
-    <!-- Outer glow behind finish ring -->
-    <circle cx="<%= centerX %>" cy="<%= centerY %>" r="<%= r * ringSpacing %>"
-            fill="none" stroke="#FFD700" stroke-width="12" opacity="0.25" filter="url(#glow-gold)"/>
-    <circle cx="<%= centerX %>" cy="<%= centerY %>" r="<%= r * ringSpacing %>"
-            fill="none" stroke="#FFD700" stroke-width="20" opacity="0.08" filter="url(#glow-gold)"/>
-    <% } %>
-    <g class="ring-hover<%= isFinish ? ' ring-finish' : '' %>">
-    <circle cx="<%= centerX %>" cy="<%= centerY %>" r="<%= r * ringSpacing %>"
-            fill="none"
-            stroke="<%= ringColor %>"
-            stroke-width="<%= ringWidth %>"
-            opacity="<%= ringOpacity %>"
-            <%- isFinish ? 'filter="url(#glow-gold)"' : '' %>/>
-    <text class="ring-label" x="<%= centerX + r * ringSpacing + 5 %>" y="<%= centerY - 4 %>"
-          font-size="12" fill="<%= isFinish ? '#FFD700' : '#5f5' %>" font-family="monospace"
-          font-weight="bold"><%= isFinish ? 'FINISH' : r %></text>
-    </g>
-    <% } %>
-
-    <!-- Center circle -->
-    <circle cx="<%= centerX %>" cy="<%= centerY %>" r="<%= ringSpacing * 0.6 %>"
-            fill="#0a1a0a" stroke="#2a4a2a" stroke-width="1.5"/>
-    <text x="<%= centerX %>" y="<%= centerY + 4 %>"
-          text-anchor="middle" font-size="9" fill="#2a5a2a" font-family="monospace">START</text>
-
-    <!-- Finish label -->
-    <text x="<%= centerX %>" y="<%= centerY - maxRing * ringSpacing - 12 %>"
-          text-anchor="middle" fill="#FFD700" font-size="16" font-weight="bold" font-family="monospace"
-          opacity="0.9">FINISH</text>
-
-    <!-- Slime trails (drawn under snails) -->
-    <% for (let i = 0; i < 16; i++) { %>
-    <%
-        const trailChar = hexChars[i];
-        const trailRing = positions[trailChar] || 0;
-        const trailAngle = (i * 22.5 - 90) * (Math.PI / 180);
-        const trailColor = snailPalettes[i].ooze;
-        const trailColor2 = snailPalettes[i].ooze2;
-        if (trailRing > 0) {
-            const trailStartR = ringSpacing * 1.2;
-            const trailEndR = (trailRing + 1.5) * ringSpacing;
-            const perpX = -Math.sin(trailAngle);
-            const perpY = Math.cos(trailAngle);
-            const numSegments = Math.max(3, Math.floor(trailRing * 1.5));
-            const points = [];
-            for (let seg = 0; seg <= numSegments; seg++) {
-                const t = seg / numSegments;
-                const r = trailStartR + t * (trailEndR - trailStartR);
-                const wobbleEnvelope = Math.sin(t * Math.PI);
-                const wobble1 = Math.sin(seg * 2.7 + i * 1.3) * 4.5 * wobbleEnvelope;
-                const wobble2 = Math.sin(seg * 1.9 + i * 2.1 + 0.8) * 2.5 * wobbleEnvelope;
-                const totalWobble = wobble1 + wobble2;
-                const px = centerX + Math.cos(trailAngle) * r + perpX * totalWobble;
-                const py = centerY + Math.sin(trailAngle) * r + perpY * totalWobble;
-                points.push({ x: px, y: py, t: t, r: r });
-            }
-            let slimePath = 'M' + points[0].x.toFixed(1) + ' ' + points[0].y.toFixed(1);
-            for (let p = 1; p < points.length; p++) {
-                const prev = points[p - 1];
-                const curr = points[p];
-                const mx = (prev.x + curr.x) / 2;
-                const my = (prev.y + curr.y) / 2;
-                slimePath += ' Q' + curr.x.toFixed(1) + ' ' + curr.y.toFixed(1) + ' ' + mx.toFixed(1) + ' ' + my.toFixed(1);
-            }
-            slimePath += ' L' + points[points.length - 1].x.toFixed(1) + ' ' + points[points.length - 1].y.toFixed(1);
-    %>
-    <path d="<%= slimePath %>" fill="none"
-          stroke="<%= trailColor %>" stroke-width="8" opacity="0.08"
-          stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="<%= slimePath %>" fill="none"
-          stroke="<%= trailColor %>" stroke-width="4" opacity="0.2"
-          stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="<%= slimePath %>" fill="none"
-          stroke="<%= trailColor2 %>" stroke-width="1.5" opacity="0.35"
-          stroke-linecap="round" stroke-linejoin="round"/>
-    <% for (let b = 1; b < points.length - 1; b++) { %>
-    <%
-        const blobSize = 1.5 + Math.abs(Math.sin(b * 3.1 + i * 0.7)) * 3;
-        const blobOpacity = 0.08 + Math.abs(Math.sin(b * 2.3 + i * 1.1)) * 0.12;
-        const blobWobble = Math.sin(b * 4.2 + i * 0.9) * 3;
-        const bx = points[b].x + perpX * blobWobble;
-        const by = points[b].y + perpY * blobWobble;
-    %>
-    <circle cx="<%= bx.toFixed(1) %>" cy="<%= by.toFixed(1) %>" r="<%= blobSize.toFixed(1) %>"
-            fill="<%= trailColor %>" opacity="<%= blobOpacity.toFixed(2) %>"/>
-    <% } %>
-    <% } %>
-    <% } %>
-
-    <!-- Snails (full animated SVG, nested, rotated to face outward) -->
-    <% for (let i = 0; i < 16; i++) { %>
-    <%
-        const snailChar = hexChars[i];
-        const ring = positions[snailChar] || 0;
-        const angle = (i * 22.5 - 90) * (Math.PI / 180);
-        const radius = (ring + 1.5) * ringSpacing;
-        const sx = centerX + Math.cos(angle) * radius;
-        const sy = centerY + Math.sin(angle) * radius;
-        const color = snailColors[i];
-        const palette = snailPalettes[i];
-        const isWinner = (typeof race !== 'undefined' && race && race.winner_snail && race.winner_snail.split(',').includes(snailChar));
-        const isUserBet = (typeof userBetSnails !== 'undefined' && userBetSnails.includes(snailChar));
-        const rotDeg = i * 22.5;
-    %>
-    <g transform="rotate(<%= rotDeg %>, <%= sx.toFixed(1) %>, <%= sy.toFixed(1) %>)">
-    <%- include('snail', { sx, sy, snailChar, color, isWinner, isUserBet, ring, palette, snailIndex: i, snailSize }) %>
-    </g>
-    <% } %>
-</svg>
+<div class="race-container" style="width: <%= containerWidth %>; margin: 0 auto; overflow: hidden;">
+    <div class="race-wheel" role="img" aria-label="Race <%= displayRaceNumber %> positions">
+        <div class="race-wheel-title">Race #<%= displayRaceNumber %></div>
+        <% for (let i = 0; i < 16; i++) { %>
+        <div class="race-wheel-lane" style="--lane-angle: <%= (i * 22.5 - 90).toFixed(1) %>deg"></div>
+        <% } %>
+        <% trackRings.forEach(function(row) { %>
+        <div class="race-wheel-ring<%= row.isMajor ? ' is-major' : '' %><%= row.isFinish ? ' is-finish' : '' %>"
+             style="--ring-left: <%= row.left %>%; --ring-top: <%= row.top %>%; --ring-size: <%= row.size %>%; --ring-color: <%= row.color %>; --ring-opacity: <%= row.opacity %>"></div>
+        <% }); %>
+        <div class="race-wheel-center"></div>
+        <% raceRows.forEach(function(row) { %>
+        <div class="race-wheel-trail"
+             style="--snail-color: <%= row.color %>; --trail-width: <%= row.trailWidth %>%; --snail-angle: <%= row.angleDeg %>deg"></div>
+        <div class="race-wheel-marker<%= row.ring === leadRing ? ' is-leader' : '' %><%= row.isWinner ? ' is-winner' : '' %><%= row.isUserBet ? ' is-mine' : '' %>"
+             title="Snail <%= row.char.toUpperCase() %>: ring <%= row.ring %> of <%= maxRing %>"
+             style="--snail-color: <%= row.color %>; --snail-x: <%= row.x %>%; --snail-y: <%= row.y %>%; --snail-angle: <%= row.angleDeg %>deg; --label-angle: <%= row.labelAngleDeg %>deg">
+            <span class="race-wheel-slime"></span>
+            <span class="race-wheel-body"></span>
+            <span class="race-wheel-shell"></span>
+            <span class="race-wheel-eye eye-a"></span>
+            <span class="race-wheel-eye eye-b"></span>
+            <span class="race-wheel-label"><%= row.char.toUpperCase() %></span>
+        </div>
+        <% }); %>
+        <div class="race-wheel-progress">Leader: ring <%= leadRing %>/<%= maxRing %></div>
+    </div>
 </div>
-<script>
-try {
-    var c = document.getElementById('anim-toggle');
-    if (localStorage.getItem('wa') === '1') c.checked = true;
-    c.onchange = function() { localStorage.setItem('wa', this.checked ? '1' : '0'); };
-} catch(e) {}
-</script>

@@ -238,6 +238,7 @@ h4 {
 
 .race-container {
     overflow: hidden;
+    position: relative;
     border: 1px solid #2a3a2a;
     border-radius: 8px;
     background: #060606;
@@ -245,26 +246,206 @@ h4 {
     box-shadow: 0 0 20px rgba(50, 180, 50, 0.08), inset 0 0 30px rgba(0, 0, 0, 0.5);
 }
 
-.race-track {
-    width: 100%;
-    height: auto;
+.race-container::before {
+    content: '';
+    display: block;
+    padding-top: 100%;
+}
+
+.race-wheel {
+    position: absolute;
+    inset: 0;
+    padding: 10px;
+    color: var(--text-primary);
+    font-size: 12px;
+    line-height: 1.4;
+    overflow: hidden;
+    border-radius: 4px;
+    background:
+        radial-gradient(circle at center, rgba(30, 80, 30, 0.18) 0 2%, transparent 2.2%),
+        radial-gradient(circle at center, rgba(255, 215, 0, 0.08) 43%, transparent 45%),
+        #060606;
+}
+
+.race-wheel-title {
+    position: absolute;
+    left: 50%;
+    top: 2.2%;
+    transform: translateX(-50%);
+    z-index: 4;
+    color: var(--text-accent);
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px #000;
+}
+
+.race-wheel-ring,
+.race-wheel-lane,
+.race-wheel-center,
+.race-wheel-trail {
+    position: absolute;
+    pointer-events: none;
+}
+
+.race-wheel-ring {
+    left: var(--ring-left);
+    top: var(--ring-top);
+    width: var(--ring-size);
+    height: var(--ring-size);
+    border: 1px solid var(--ring-color);
+    border-radius: 50%;
+    opacity: var(--ring-opacity);
+}
+
+.race-wheel-ring.is-major {
+    border-width: 2px;
+}
+
+.race-wheel-ring.is-finish {
+    border-width: 3px;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.45), inset 0 0 12px rgba(255, 215, 0, 0.18);
+}
+
+.race-wheel-lane {
+    left: 50%;
+    top: 50%;
+    width: 47.6%;
+    height: 1px;
+    background: #162616;
+    opacity: 0.75;
+    transform: rotate(var(--lane-angle));
+    transform-origin: left center;
+}
+
+.race-wheel-trail {
+    left: 50%;
+    top: 50%;
+    width: var(--trail-width);
+    height: 3px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--snail-color));
+    opacity: 0.16;
+    transform: rotate(var(--snail-angle));
+    transform-origin: left center;
+}
+
+.race-wheel-center {
+    left: 50%;
+    top: 50%;
+    width: 4.2%;
+    height: 4.2%;
+    transform: translate(-50%, -50%);
+    border: 1px solid #2a4a2a;
+    border-radius: 50%;
+    background: #0a1a0a;
+    box-shadow: 0 0 10px rgba(90, 255, 90, 0.1);
+}
+
+.race-wheel-marker {
+    position: absolute;
+    left: var(--snail-x);
+    top: var(--snail-y);
+    z-index: 3;
+    width: 9%;
+    min-width: 30px;
+    max-width: 76px;
+    aspect-ratio: 1.35;
+    transform: translate(-50%, -50%) rotate(var(--snail-angle));
+    transform-origin: center;
+}
+
+.race-wheel-marker.is-leader {
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.75));
+}
+
+.race-wheel-marker.is-winner {
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.9));
+}
+
+.race-wheel-marker.is-mine .race-wheel-body {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.race-wheel-slime,
+.race-wheel-body,
+.race-wheel-shell,
+.race-wheel-eye,
+.race-wheel-label {
+    position: absolute;
     display: block;
 }
 
-/* === SVG SNAIL ANIMATIONS === */
-
-@keyframes snail-pulse {
-    0%, 100% { r: 11; }
-    50% { r: 12; }
+.race-wheel-slime {
+    left: 8%;
+    top: 66%;
+    width: 48%;
+    height: 18%;
+    border-radius: 50%;
+    background: var(--snail-color);
+    opacity: 0.18;
 }
 
-.snail-winner circle:first-child {
-    animation: snail-pulse 1s ease-in-out infinite;
+.race-wheel-body {
+    left: 18%;
+    top: 43%;
+    width: 68%;
+    height: 34%;
+    border-radius: 58% 42% 42% 58%;
+    background: var(--snail-color);
+    opacity: 0.82;
+    box-shadow: inset -7px -5px 0 rgba(0, 0, 0, 0.18);
 }
 
-.snail-mine circle:first-child {
-    stroke: #fff;
-    stroke-width: 2;
+.race-wheel-shell {
+    left: 24%;
+    top: 10%;
+    width: 42%;
+    height: 55%;
+    border: 2px solid rgba(0, 0, 0, 0.35);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 42% 48%, transparent 0 18%, rgba(0, 0, 0, 0.28) 19% 22%, transparent 23% 34%, rgba(0, 0, 0, 0.24) 35% 38%, transparent 39%),
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.32), transparent 35%),
+        var(--snail-color);
+}
+
+.race-wheel-eye {
+    left: 78%;
+    width: 9%;
+    height: 9%;
+    border-radius: 50%;
+    background: #f4f4f4;
+    box-shadow: inset 1px -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.race-wheel-eye.eye-a {
+    top: 30%;
+}
+
+.race-wheel-eye.eye-b {
+    top: 17%;
+}
+
+.race-wheel-label {
+    left: 33%;
+    top: 20%;
+    width: 24%;
+    height: 24%;
+    color: #050505;
+    font-weight: bold;
+    font-size: clamp(9px, 1.2vw, 15px);
+    line-height: 1;
+    text-align: center;
+    transform: rotate(var(--label-angle));
+}
+
+.race-wheel-progress {
+    position: absolute;
+    right: 2%;
+    bottom: 2%;
+    z-index: 4;
+    color: var(--text-muted);
+    font-size: 11px;
+    text-shadow: 0 0 8px #000;
 }
 
 /* === BLOCK LOG === */
@@ -1052,6 +1233,35 @@ footer {
     margin: 16px 0;
 }
 
+.hex-wheel-css {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    border: 1px solid var(--green-dim);
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(30, 80, 30, 0.12) 0 8%, transparent 9%);
+}
+
+.hex-wheel-chip {
+    position: absolute;
+    left: var(--chip-x);
+    top: var(--chip-y);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--chip-color);
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    text-shadow: 0 0 2px #000;
+    opacity: 0.86;
+}
+
 .hero-snails {
     display: flex;
     justify-content: center;
@@ -1088,6 +1298,104 @@ footer {
     animation: hero-race 4s ease-in-out infinite reverse;
 }
 
+.hero-snail-art {
+    width: 120px;
+    height: 120px;
+    margin: 12px auto 18px;
+    position: relative;
+}
+
+.landing-snail-css,
+.landing-snail-css span {
+    position: absolute;
+    display: block;
+}
+
+.landing-snail-css {
+    inset: 0;
+    animation: landing-snail-bob 2.8s ease-in-out infinite;
+}
+
+.landing-snail-slime {
+    left: 22%;
+    top: 76%;
+    width: 55%;
+    height: 12%;
+    border-radius: 50%;
+    background: #ff69b4;
+    opacity: 0.2;
+}
+
+.landing-snail-body {
+    left: 26%;
+    top: 47%;
+    width: 52%;
+    height: 32%;
+    border-radius: 60% 45% 45% 60%;
+    background: #ff69b4;
+    box-shadow: inset -9px -7px 0 rgba(204, 17, 119, 0.45);
+}
+
+.landing-snail-shell {
+    left: 34%;
+    top: 22%;
+    width: 38%;
+    height: 46%;
+    border: 2px solid rgba(255, 170, 0, 0.8);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 45% 50%, transparent 0 18%, #ffaa00 19% 22%, transparent 23% 34%, #ff69b4 35% 38%, transparent 39%),
+        radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.22), transparent 35%),
+        #ffd700;
+    animation: landing-shell-rock 2.5s ease-in-out infinite;
+}
+
+.landing-snail-eye {
+    left: 75%;
+    width: 7%;
+    height: 7%;
+    border-radius: 50%;
+    background: #ff85c2;
+    border: 1px solid #cc1177;
+}
+
+.landing-snail-eye::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 2px;
+    height: 22px;
+    transform-origin: bottom center;
+    background: #ffb6c1;
+}
+
+.landing-snail-eye.eye-left {
+    top: 30%;
+}
+
+.landing-snail-eye.eye-left::before {
+    transform: rotate(-18deg);
+}
+
+.landing-snail-eye.eye-right {
+    top: 41%;
+}
+
+.landing-snail-eye.eye-right::before {
+    transform: rotate(16deg);
+}
+
+@keyframes landing-snail-bob {
+    0%, 100% { transform: translateY(0) scaleX(1); }
+    50% { transform: translateY(-2px) scaleX(1.02); }
+}
+
+@keyframes landing-shell-rock {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(2deg); }
+}
+
 /* === DECORATIVE IMAGES === */
 
 .deco-snail {
@@ -1109,8 +1417,11 @@ footer {
     animation: deco-float-right 6s ease-in-out infinite;
 }
 
-.deco-top-right img {
+.deco-top-right .landing-snail-css {
+    position: relative;
+    inset: auto;
     width: 120px;
+    height: 120px;
 }
 
 .deco-bottom-left {
@@ -1119,8 +1430,11 @@ footer {
     animation: deco-bob 5s ease-in-out infinite;
 }
 
-.deco-bottom-left img {
+.deco-bottom-left .landing-snail-css {
+    position: relative;
+    inset: auto;
     width: 100px;
+    height: 100px;
 }
 
 .deco-bottom-right {
@@ -1134,8 +1448,11 @@ footer {
     animation: deco-wander 7s ease-in-out infinite;
 }
 
-.deco-bottom-right img {
+.deco-bottom-right .landing-snail-css {
+    position: relative;
+    inset: auto;
     width: 90px;
+    height: 90px;
 }
 
 .deco-bottom-right:hover {
@@ -1176,8 +1493,12 @@ footer {
     opacity: 0.9;
 }
 
-.sidebar-deco img {
+.sidebar-deco .landing-snail-css {
+    position: relative;
+    inset: auto;
     width: 130px;
+    height: 130px;
+    margin: 0 auto;
 }
 
 .deco-img-sidebar {
@@ -1248,8 +1569,14 @@ footer {
 
 .divider-snail {
     width: 90px;
-    height: auto;
+    height: 60px;
     transition: transform 0.4s;
+}
+
+.divider-snail.landing-snail-css {
+    position: relative;
+    inset: auto;
+    display: block;
 }
 
 .divider-snail:hover {
@@ -1327,8 +1654,8 @@ footer {
     filter: blur(2px);
 }
 
-/* Snail glow on image */
-.play-page:has(.snail-option:hover) .deco-bottom-right img {
+/* Snail glow on CSS runner */
+.play-page:has(.snail-option:hover) .deco-bottom-right .landing-snail-css {
     filter: drop-shadow(0 0 12px var(--runner-color, #ff6600))
            drop-shadow(0 0 4px var(--runner-color, #ff6600));
 }

@@ -76,14 +76,14 @@
             <% } %>
 
             <div class="sidebar-deco">
-                <img src="/images/snail_pair.svg" alt="" class="deco-img-sidebar">
+                <%- include('partials/cssSnail', { className: 'deco-img-sidebar' }) %>
             </div>
         </div>
     </div>
 
     <!-- Corner decoration / snail runner -->
     <div class="deco-snail deco-bottom-right">
-        <img src="/images/snail1.svg" alt="">
+        <%- include('partials/cssSnail') %>
     </div>
 
     <% if (phase === 'betting') { %>
